@@ -99,3 +99,23 @@ describe('simple metrics', () => {
     expect(a.data!.accounts[0]).toEqual({ handle: 'pixel_fan', registered: true });
   });
 });
+
+describe('invite code and per-IP limits', () => {
+  it('requires the invite code when INVITE_CODE is set, and blocks the legacy signup', async () => {
+    const h = makeHarness({ inviteCode: 'let-me-in' });
+    expect((await h.gql<{ signupConfig: { inviteRequired: boolean } }>(`{ signupConfig { inviteRequired } }`)).data!.signupConfig.inviteRequired).toBe(true);
+    const INV = `mutation($s:String!,$i:String){ signUp(username:"invited", password:"hunter22", sessionId:$s, inviteCode:$i){ user{ username } } }`;
+    expect((await h.gql(INV, { s: newSession(), i: null })).errors?.[0]?.extensions?.code).toBe('INVITE_REQUIRED');
+    expect((await h.gql(INV, { s: newSession(), i: 'wrong' })).errors?.[0]?.extensions?.code).toBe('INVITE_REQUIRED');
+    expect((await h.gql(INV, { s: newSession(), i: 'let-me-in' })).errors).toBeUndefined();
+    const legacy = await h.gql(`mutation($s:String!){ mockSignup(sessionId:$s, handle:"x1", ocCardId:"cyber-kitsune-01"){ handle } }`, { s: newSession() });
+    expect(legacy.errors?.[0]?.extensions?.code).toBe('INVITE_REQUIRED');
+  });
+
+  it('rate-limits sign-ups per IP', async () => {
+    const h = makeHarness({ ipLimits: { signup: [2, 3_600_000], signin: [20, 600_000], generate: [20, 3_600_000] } });
+    const codes = [];
+    for (let i = 0; i < 3; i++) codes.push((await h.gql(SIGNUP, { u: `user_${i}`, p: 'hunter22', s: newSession() })).errors?.[0]?.extensions?.code ?? 'ok');
+    expect(codes).toEqual(['ok', 'ok', 'RATE_LIMITED']);
+  });
+});

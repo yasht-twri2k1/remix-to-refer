@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { gql } from '../lib/graphqlClient';
 import { session, useSession } from '../lib/session';
 import { ErrorCard } from '../components/Badges';
 import { Logo } from '../components/TopBar';
@@ -14,6 +15,11 @@ export function AuthPage({ mode }: { mode: 'signup' | 'signin' }) {
   const ref = params.get('ref');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [invite, setInvite] = useState(params.get('invite') ?? '');
+  const [inviteRequired, setInviteRequired] = useState(false);
+  useEffect(() => {
+    gql<{ signupConfig: { inviteRequired: boolean } }>(`{ signupConfig { inviteRequired } }`).then((r) => setInviteRequired(r.signupConfig.inviteRequired), () => undefined);
+  }, []);
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const isSignup = mode === 'signup';
@@ -25,7 +31,7 @@ export function AuthPage({ mode }: { mode: 'signup' | 'signin' }) {
     setBusy(true);
     setErr(null);
     try {
-      const user = isSignup ? await session.signUp(username, password, { referralCode: ref, ocCardId: cardId }) : await session.signIn(username, password);
+      const user = isSignup ? await session.signUp(username, password, { referralCode: ref, ocCardId: cardId, inviteCode: invite || null }) : await session.signIn(username, password);
       nav(next ?? `/u/${encodeURIComponent(user.username)}`);
     } catch (e2) {
       setErr((e2 as Error).message);
@@ -61,6 +67,13 @@ export function AuthPage({ mode }: { mode: 'signup' | 'signin' }) {
       <input id="password" data-testid="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6}
         autoComplete={isSignup ? 'new-password' : 'current-password'} className={input} />
       {isSignup && <p className="mt-1 text-xs text-muted">At least 6 characters. Don't reuse a real password.</p>}
+      {isSignup && inviteRequired && (
+        <>
+          <label className="mt-4 block text-sm font-medium" htmlFor="invite">Invite code</label>
+          <input id="invite" data-testid="invite" value={invite} onChange={(e) => setInvite(e.target.value)} required className={input} />
+          <p className="mt-1 text-xs text-muted">This demo is invite-only. Ask the person who shared it for a code.</p>
+        </>
+      )}
       {err && <div className="mt-4"><ErrorCard title={isSignup ? 'Sign up failed' : 'Sign in failed'} message={err} /></div>}
       <button data-testid="signup" disabled={busy} className="mt-5 w-full rounded-full bg-violet py-3 font-semibold text-white hover:brightness-110 disabled:opacity-60">
         {busy ? 'One moment…' : isSignup ? 'Create account' : 'Sign in'}

@@ -3,7 +3,7 @@
 > **Unofficial concept prototype by a job applicant. Not affiliated with or endorsed by PixAI / Metanomaly.**
 > Local-only. Every page is `noindex, nofollow`. Model names, LoRA names, credit costs and the signup bonus are
 > **fictional placeholders** (`packages/shared/src/demoConfig.ts`, `verified: false`). All seeded sessions are
-> **synthetic** and labelled as such. Do not deploy this publicly.
+> **synthetic** and labelled as such. If you host it, keep it invite-only (see Deploy).
 
 Remix-to-Refer turns a shared AI-art link into a growth loop:
 
@@ -61,6 +61,25 @@ npm run demo                                  # http://localhost:4000 (single or
 Plus a fixed 5-per-minute rate limit, one in-flight generation per session, a 600-character prompt cap and a small server-side blocklist on top of the provider's own safety settings.
 
 ---
+
+## Deploy (Render + Neon)
+
+`render.yaml` is a Render Blueprint for one Node web service that serves the API and the built web app from one origin.
+
+1. **Neon:** create a project, then copy the **direct** connection string (host without `-pooler`). It must end with `?sslmode=require`.
+2. **OpenRouter:** create a separate key for this deploy and give it a **credit limit of $3–5** in the dashboard. That limit is the real backstop.
+3. **Render:** New → Blueprint → pick this repo. Render reads `render.yaml` and asks for the secret values:
+   - `DATABASE_URL`: the Neon string from step 1
+   - `OPENROUTER_API_KEY`: the key from step 2
+   - `INVITE_CODE`: any phrase you hand to interviewers. Sign-up is refused without it.
+   - `PUBLIC_BASE_URL`: your service URL, e.g. `https://remix-to-refer.onrender.com` (set it after the first deploy shows the URL, then redeploy)
+4. Each deploy runs `db:migrate` and `db:seed` before starting. Seeding only replaces synthetic rows, so real accounts survive.
+
+**Cost:** the Starter instance (about $7/month) stays awake; the free plan sleeps and takes about 50 s to wake. The 1 GB disk keeps generated images across deploys (about $0.25/month). Region is Singapore.
+
+**Protection layers on a public URL:** the key stays server-side (`npm run check:key-leak`), an OpenRouter credit limit, an invite code on sign-up, per-IP limits on sign-up, sign-in and generation (`IP_SIGNUPS_PER_HOUR`, `IP_GENERATIONS_PER_HOUR`), per-account caps (`MAX_GENERATIONS_PER_SESSION`, `MAX_SESSION_SPEND_USD`) and a server-wide budget (`OPENROUTER_GLOBAL_BUDGET_USD`). The per-IP limiter is in memory, which is fine for one instance; several instances would need Redis.
+
+**If the key leaks:** delete it in OpenRouter (takes effect immediately), create a new one, and update `OPENROUTER_API_KEY` in Render.
 
 ## 60-second interview demo
 

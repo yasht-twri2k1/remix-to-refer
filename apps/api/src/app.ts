@@ -6,6 +6,8 @@ import { createSchema, createYoga } from 'graphql-yoga';
 import type { AppDeps } from './context';
 import { makeResolvers } from './resolvers';
 import { bearerFrom } from './auth';
+import { getConnInfo } from '@hono/node-server/conninfo';
+import { clientIp } from './rateLimit';
 import { injectIntoIndexHtml, shareMetaTags } from './share/meta';
 import { OgRenderer } from './share/og';
 
@@ -21,7 +23,10 @@ export function createApp(deps: AppDeps, opts: { fontDir: string; serveWeb: bool
   const yoga = createYoga({
     schema: createSchema({ typeDefs: TYPE_DEFS, resolvers: makeResolvers(deps) as never }),
     graphqlEndpoint: '/graphql',
-    context: ({ request }: { request: Request }) => ({ token: bearerFrom(request) }),
+    context: ({ request, socketIp }: { request: Request; socketIp?: string }) => ({
+      token: bearerFrom(request),
+      ip: clientIp(request, socketIp, deps.cfg.trustProxy),
+    }),
     landingPage: false,
     logging: 'warn',
   });
@@ -33,7 +38,15 @@ export function createApp(deps: AppDeps, opts: { fontDir: string; serveWeb: bool
     c.header('X-Robots-Tag', 'noindex, nofollow');
   });
 
-  app.on(['GET', 'POST', 'OPTIONS'], '/graphql', (c) => yoga.fetch(c.req.raw, {}));
+  app.on(['GET', 'POST', 'OPTIONS'], '/graphql', (c) => {
+    let socketIp: string | undefined;
+    try {
+      socketIp = getConnInfo(c).remote.address;
+    } catch {
+      /* not running under @hono/node-server (tests) */
+    }
+    return yoga.fetch(c.req.raw, { socketIp });
+  });
   app.get('/healthz', (c) => c.json({ ok: true }));
 
   app.get('/og/:file', async (c) => {

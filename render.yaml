@@ -1,0 +1,46 @@
+# Render Blueprint: one Node web service (API + built web app on one origin) backed by a Neon Postgres URL.
+# Secrets are `sync: false`: Render asks for them when you create the Blueprint and never reads them from git.
+services:
+  - type: web
+    name: remix-to-refer
+    runtime: node
+    plan: starter            # free plans sleep (~50 s cold start); starter stays awake and supports the disk below
+    region: singapore        # closest Render region to India
+    buildCommand: npm ci && npm -w @r2r/api exec prisma generate && npm run build
+    preDeployCommand: npm run db:migrate && npm run db:seed
+    startCommand: npm run start -w @r2r/api
+    healthCheckPath: /healthz
+    autoDeploy: true
+    disk:                    # keeps generated images across deploys (otherwise they vanish on each redeploy)
+      name: generated-images
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL          # Neon *direct* connection string (not the -pooler host), with ?sslmode=require
+        sync: false
+      - key: OPENROUTER_API_KEY    # a separate key just for this deploy, with a $3-5 credit limit in OpenRouter
+        sync: false
+      - key: INVITE_CODE           # only people with this code can sign up
+        sync: false
+      - key: PUBLIC_BASE_URL       # e.g. https://remix-to-refer.onrender.com (used in share links and OG tags)
+        sync: false
+      - key: TRUST_PROXY           # Render sits in front of the app, so the client IP comes from X-Forwarded-For
+        value: "1"
+      - key: STORAGE_DIR
+        value: /var/data/generated
+      - key: OPENROUTER_IMAGE_MODEL
+        value: black-forest-labs/flux-3-image-klein
+      - key: OPENROUTER_TIMEOUT_MS
+        value: "45000"
+      - key: MAX_GENERATIONS_PER_SESSION
+        value: "3"
+      - key: MAX_SESSION_SPEND_USD
+        value: "0.10"
+      - key: OPENROUTER_GLOBAL_BUDGET_USD
+        value: "2.00"
+      - key: IP_SIGNUPS_PER_HOUR
+        value: "5"
+      - key: IP_GENERATIONS_PER_HOUR
+        value: "20"

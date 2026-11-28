@@ -44,6 +44,11 @@ type User {
   createdAt: String!
 }
 
+type SignupConfig {
+  "True when the server has INVITE_CODE set."
+  inviteRequired: Boolean!
+}
+
 type AuthPayload {
   token: String!
   user: User!
@@ -329,6 +334,7 @@ type Query {
   "Tags in use, most common first."
   tags: [String!]!
   promptStyles: [PromptStyle!]!
+  signupConfig: SignupConfig!
   "The signed-in user (Authorization: Bearer <token>), or null."
   me: User
   overview(dataSource: DataSourceFilter = ALL): OverviewMetrics!
@@ -343,7 +349,7 @@ type Mutation {
   generateRemix(ocCardId: ID!, sessionId: String!, modifiers: ModifiersInput, promptOverride: String, palette: [String!], styleIds: [String!]): RemixResult!
   shareRemix(sessionId: String!, parentCardId: ID!, jobId: ID, title: String): OcCard!
   "Create a username account for this browser session (and sign in)."
-  signUp(username: String!, password: String!, sessionId: String!, referralCode: String, ocCardId: ID): AuthPayload!
+  signUp(username: String!, password: String!, sessionId: String!, referralCode: String, ocCardId: ID, inviteCode: String): AuthPayload!
   signIn(username: String!, password: String!): AuthPayload!
   signOut: Boolean!
 }

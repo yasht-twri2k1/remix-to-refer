@@ -13,9 +13,11 @@ import { generateRemix, generationLimits } from './generation/service';
 import { growthMetrics, type DataSourceMode } from './metrics/growth';
 import { accountDetail, accountList, overviewMetrics } from './metrics/accounts';
 import { extractPalette } from './share/palette';
+import { IpRateLimiter } from './rateLimit';
 
 export interface GqlContext {
   token: string | null;
+  ip?: string;
 }
 
 function parseLiteral(ast: ValueNode): unknown {
@@ -45,6 +47,12 @@ function checkSession(sessionId: string) {
 export function makeResolvers(deps: AppDeps) {
   const { prisma, pubsub, cfg } = deps;
   const publish = (e: FunnelEvent) => pubsub.publish('eventAdded', e);
+  const limiter = new IpRateLimiter();
+  const limit = (ctx: GqlContext, bucket: keyof typeof cfg.ipLimits, what: string) => {
+    const [max, windowMs] = cfg.ipLimits[bucket];
+    if (!limiter.allow(bucket, ctx?.ip ?? 'unknown', max, windowMs))
+      throw userError('RATE_LIMITED', `Too many ${what} from your network. Try again later.`);
+  };
 
   const cardOut = (c: OcCard, extra: { remixCount?: number; parentTitle?: string | null } = {}) => ({
     ...c,
@@ -119,6 +127,7 @@ export function makeResolvers(deps: AppDeps) {
         return [...count.entries()].sort((x, y) => y[1] - x[1]).map(([t]) => t);
       },
       promptStyles: () => PROMPT_STYLES,
+      signupConfig: () => ({ inviteRequired: Boolean(cfg.inviteCode) }),
       me: async (_: unknown, __: unknown, ctx: GqlContext) => {
         const u = await authUser(ctx);
         return u ? userOut(u) : null;
@@ -185,8 +194,10 @@ export function makeResolvers(deps: AppDeps) {
         }
       },
       /** Legacy handle-only signup, kept for the original tests. The app uses signUp. */
-      mockSignup: async (_: unknown, a: { sessionId: string; handle: string; referralCode?: string | null; ocCardId: string }) => {
+      mockSignup: async (_: unknown, a: { sessionId: string; handle: string; referralCode?: string | null; ocCardId: string }, ctx: GqlContext) => {
         checkSession(a.sessionId);
+        if (cfg.inviteCode) throw userError('INVITE_REQUIRED', 'Use signUp with an invite code.');
+        limit(ctx, 'signup', 'sign-ups');
         const handle = a.handle.trim().replace(/^@/, '');
         if (!HANDLE_RE.test(handle)) throw userError('BAD_INPUT', 'Handle must be 2–24 letters, numbers, _ or -.');
         const existing = await prisma.demoAccount.findUnique({ where: { sessionId: a.sessionId } });
@@ -209,8 +220,10 @@ export function makeResolvers(deps: AppDeps) {
         if (!event.deduplicated) publish(event.event);
         return accountOut(account);
       },
-      signUp: async (_: unknown, a: { username: string; password: string; sessionId: string; referralCode?: string | null; ocCardId?: string | null }) => {
+      signUp: async (_: unknown, a: { username: string; password: string; sessionId: string; referralCode?: string | null; ocCardId?: string | null; inviteCode?: string | null }, ctx: GqlContext) => {
         checkSession(a.sessionId);
+        if (cfg.inviteCode && (a.inviteCode ?? '').trim() !== cfg.inviteCode) throw userError('INVITE_REQUIRED', 'A valid invite code is needed to sign up.');
+        limit(ctx, 'signup', 'sign-ups');
         const username = a.username.trim().replace(/^@/, '');
         if (!USERNAME_RE.test(username)) throw userError('BAD_INPUT', 'Username must be 3–24 letters, numbers, _ or -.');
         if (a.password.length < PASSWORD_MIN || a.password.length > 200) throw userError('BAD_INPUT', `Password must be at least ${PASSWORD_MIN} characters.`);
@@ -246,7 +259,8 @@ export function makeResolvers(deps: AppDeps) {
         if (event && !event.deduplicated) publish(event.event);
         return { token: await issueToken(prisma, user.id), user: await userOut(user) };
       },
-      signIn: async (_: unknown, a: { username: string; password: string }) => {
+      signIn: async (_: unknown, a: { username: string; password: string }, ctx: GqlContext) => {
+        limit(ctx, 'signin', 'sign-in attempts');
         const user = await prisma.user.findFirst({ where: { username: { equals: a.username.trim().replace(/^@/, ''), ...ci } } });
         if (!user || !(await verifyPassword(a.password, user.passwordHash))) throw userError('BAD_LOGIN', 'Wrong username or password.');
         await prisma.user.update({ where: { id: user.id }, data: { lastSeenAt: new Date() } });
@@ -262,6 +276,7 @@ export function makeResolvers(deps: AppDeps) {
         ctx: GqlContext,
       ) => {
         checkSession(a.sessionId);
+        limit(ctx, 'generate', 'generations');
         const u = await authUser(ctx);
         return generateRemix(deps, { ...a, authUserId: u?.id ?? null }, publish);
       },

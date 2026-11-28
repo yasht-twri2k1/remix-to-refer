@@ -65,10 +65,10 @@ export const session = {
     return r.assignVariant;
   },
 
-  async signUp(username: string, password: string, extra: { referralCode?: string | null; ocCardId?: string | null } = {}) {
+  async signUp(username: string, password: string, extra: { referralCode?: string | null; ocCardId?: string | null; inviteCode?: string | null } = {}) {
     const r = await gql<{ signUp: { token: string; user: AuthUser } }>(
-      `mutation($u:String!,$p:String!,$s:String!,$r:String,$c:ID){ signUp(username:$u, password:$p, sessionId:$s, referralCode:$r, ocCardId:$c){ token user{ ${USER_FIELDS} } } }`,
-      { u: username, p: password, s: state.sessionId, r: extra.referralCode ?? null, c: extra.ocCardId ?? null },
+      `mutation($u:String!,$p:String!,$s:String!,$r:String,$c:ID,$i:String){ signUp(username:$u, password:$p, sessionId:$s, referralCode:$r, ocCardId:$c, inviteCode:$i){ token user{ ${USER_FIELDS} } } }`,
+      { u: username, p: password, s: state.sessionId, r: extra.referralCode ?? null, c: extra.ocCardId ?? null, i: extra.inviteCode ?? null },
     );
     localStorage.setItem(TOKEN_KEY, r.signUp.token);
     set({ user: r.signUp.user, authReady: true });

@@ -37,7 +37,7 @@ export interface Harness {
 }
 
 export function makeHarness(cfgOverrides: Partial<AppConfig> = {}): Harness {
-  const cfg = loadConfig({ openRouterApiKey: 'sk-or-test-123', openRouterTimeoutMs: 1500, retryBackoffMs: 20, publicBaseUrl: 'http://localhost:4000', ...cfgOverrides });
+  const cfg = loadConfig({ openRouterApiKey: 'sk-or-test-123', openRouterTimeoutMs: 1500, retryBackoffMs: 20, publicBaseUrl: 'http://localhost:4000', inviteCode: undefined, ipLimits: { signup: [1000, 3_600_000], signin: [1000, 3_600_000], generate: [1000, 3_600_000] }, ...cfgOverrides });
   const calls: Harness['calls'] = [];
   const logs: string[] = [];
   let impl: FetchLike = async () => okImageResponse();

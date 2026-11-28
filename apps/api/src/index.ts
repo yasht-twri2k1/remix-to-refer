@@ -22,7 +22,8 @@ if (!cfg.openRouterApiKey) {
 const app = createApp(
   {
     prisma, cfg, generator, pubsub: makePubSub(),
-    storageDir: path.join(apiRoot, 'storage', 'generated'),
+    // STORAGE_DIR lets a host mount a persistent disk for generated images (e.g. Render disk at /var/data).
+    storageDir: process.env.STORAGE_DIR ? path.resolve(process.env.STORAGE_DIR) : path.join(apiRoot, 'storage', 'generated'),
     webDistDir: process.env.WEB_DIST_DIR ? path.resolve(process.env.WEB_DIST_DIR) : path.resolve(apiRoot, '..', 'web', 'dist'),
     publicDir: path.resolve(apiRoot, '..', 'web', 'public'),
   },
