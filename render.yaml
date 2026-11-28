@@ -1,32 +1,31 @@
 # Render Blueprint: one Node web service (API + built web app on one origin) backed by a Neon Postgres URL.
-# Secrets are `sync: false`: Render asks for them when you create the Blueprint and never reads them from git.
+# Secrets use sync: false, so Render asks for them when the Blueprint is created and never reads them from git.
+# The start command migrates and seeds first (seeding only replaces synthetic rows), then starts the server.
 services:
   - type: web
     name: remix-to-refer
     runtime: node
-    plan: starter            # free plans sleep (~50 s cold start); starter stays awake and supports the disk below
-    region: singapore        # closest Render region to India
+    plan: starter
+    region: singapore
     buildCommand: npm ci && npm -w @r2r/api exec prisma generate && npm run build
-    preDeployCommand: npm run db:migrate && npm run db:seed
-    startCommand: npm run start -w @r2r/api
+    startCommand: npm run db:migrate && npm run db:seed && npm run start -w @r2r/api
     healthCheckPath: /healthz
-    autoDeploy: true
-    disk:                    # keeps generated images across deploys (otherwise they vanish on each redeploy)
+    disk:
       name: generated-images
       mountPath: /var/data
       sizeGB: 1
     envVars:
       - key: NODE_VERSION
         value: "22"
-      - key: DATABASE_URL          # Neon *direct* connection string (not the -pooler host), with ?sslmode=require
+      - key: DATABASE_URL
         sync: false
-      - key: OPENROUTER_API_KEY    # a separate key just for this deploy, with a $3-5 credit limit in OpenRouter
+      - key: OPENROUTER_API_KEY
         sync: false
-      - key: INVITE_CODE           # only people with this code can sign up
+      - key: INVITE_CODE
         sync: false
-      - key: PUBLIC_BASE_URL       # e.g. https://remix-to-refer.onrender.com (used in share links and OG tags)
+      - key: PUBLIC_BASE_URL
         sync: false
-      - key: TRUST_PROXY           # Render sits in front of the app, so the client IP comes from X-Forwarded-For
+      - key: TRUST_PROXY
         value: "1"
       - key: STORAGE_DIR
         value: /var/data/generated
