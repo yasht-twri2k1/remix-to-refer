@@ -22,6 +22,10 @@ model OcCard {
   negativePrompt     String   @map("negative_prompt")
   estimatedCredits   Int      @map("estimated_credits")
   parentCardId       String?  @map("parent_card_id")
+  /// Account that shared this remix (null for seeded example cards).
+  creatorUserId      String?  @map("creator_user_id") @db.Uuid
+  /// Tags shown as filter chips on the home feed (comma separated).
+  tags               String   @default("")
   isSynthetic        Boolean  @default(false) @map("is_synthetic")
   createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt          DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
@@ -46,6 +50,7 @@ model DemoAccount {
   handle         String
   referredByCode String?  @map("referred_by_code")
   creditBalance  Int      @map("credit_balance")
+  userId         String?  @unique @map("user_id") @db.Uuid
   isSynthetic    Boolean  @default(false) @map("is_synthetic")
   createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
 
@@ -88,8 +93,34 @@ model GenerationJob {
   promptHash  String   @map("prompt_hash")
   imagePath   String?  @map("image_path")
   creditsCharged Int   @default(0) @map("credits_charged")
+  /// What the user actually asked for (prompt box text + palette), so a shared remix shows the real recipe.
+  promptText  String?  @map("prompt_text")
+  styleIds    Json     @default("[]") @map("style_ids")
+  palette     Json     @default("[]")
   createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
 
   @@index([sessionId, createdAt])
   @@map("generation_job")
+}
+
+model User {
+  id               String   @id @default(uuid()) @db.Uuid
+  username         String   @unique
+  passwordHash     String   @map("password_hash")
+  /// The experiment session this account was created in; signing in elsewhere resumes it.
+  primarySessionId String   @unique @map("primary_session_id")
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  lastSeenAt       DateTime @default(now()) @map("last_seen_at") @db.Timestamptz(3)
+
+  @@map("app_user")
+}
+
+model AuthSession {
+  tokenHash String   @id @map("token_hash")
+  userId    String   @map("user_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(3)
+
+  @@index([userId])
+  @@map("auth_session")
 }

@@ -5,6 +5,7 @@ import { Hono } from 'hono';
 import { createSchema, createYoga } from 'graphql-yoga';
 import type { AppDeps } from './context';
 import { makeResolvers } from './resolvers';
+import { bearerFrom } from './auth';
 import { injectIntoIndexHtml, shareMetaTags } from './share/meta';
 import { OgRenderer } from './share/og';
 
@@ -20,6 +21,7 @@ export function createApp(deps: AppDeps, opts: { fontDir: string; serveWeb: bool
   const yoga = createYoga({
     schema: createSchema({ typeDefs: TYPE_DEFS, resolvers: makeResolvers(deps) as never }),
     graphqlEndpoint: '/graphql',
+    context: ({ request }: { request: Request }) => ({ token: bearerFrom(request) }),
     landingPage: false,
     logging: 'warn',
   });

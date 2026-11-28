@@ -1,4 +1,5 @@
 /* Seeds 4 OC cards and SYNTHETIC sessions. Every row written here has is_synthetic = true. */
+import { existsSync, readFileSync } from 'node:fs';
 import { Prisma, PrismaClient } from '@prisma/client';
 import { demoConfig, onceKey, variantFor, type Variant } from '@r2r/shared';
 import { seedConfig } from './seed.config';
@@ -22,7 +23,7 @@ export const SEED_CARDS = [
     loraStack: [{ name: 'NeonLineart (placeholder)', weight: 0.8 }, { name: 'FoxEars v2 (placeholder)', weight: 0.6 }, { name: 'HoloGlow (placeholder)', weight: 0.4 }],
     colorPalette: ['#0f172a', '#22d3ee', '#f0abfc', '#e2e8f0', '#312e81'],
     promptTags: '1girl, fox ears, silver hair, cyan eyes, holographic earpiece, cyberpunk city at night, upper body, looking at viewer',
-    negativePrompt: 'blurry, extra fingers, watermark, text, lowres', estimatedCredits: 450,
+    negativePrompt: 'blurry, extra fingers, watermark, text, lowres', estimatedCredits: 450, tags: 'Anime, Sci-Fi, Cyberpunk',
   },
   {
     id: 'starlit-witch-02', title: 'Starlit Witch', creatorHandle: 'moonquill_demo', referralCode: 'WITCH-DEMO',
@@ -30,7 +31,7 @@ export const SEED_CARDS = [
     loraStack: [{ name: 'StarDust FX (placeholder)', weight: 0.7 }, { name: 'SoftPastel (placeholder)', weight: 0.5 }],
     colorPalette: ['#1e1033', '#4c1d95', '#fbbf24', '#c4b5fd', '#111827'],
     promptTags: '1girl, witch hat, long purple hair, golden eyes, starry night sky, floating sparkles, upper body, gentle smile',
-    negativePrompt: 'blurry, deformed hands, watermark, text', estimatedCredits: 380,
+    negativePrompt: 'blurry, deformed hands, watermark, text', estimatedCredits: 380, tags: 'Anime, Fantasy',
   },
   {
     id: 'mecha-pilot-03', title: 'Mecha Pilot Rin', creatorHandle: 'gearheart_demo', referralCode: 'MECHA-DEMO',
@@ -38,7 +39,7 @@ export const SEED_CARDS = [
     loraStack: [{ name: 'HardSurface Mech (placeholder)', weight: 0.9 }, { name: 'WarmRim Light (placeholder)', weight: 0.5 }, { name: 'Decal Pack (placeholder)', weight: 0.3 }],
     colorPalette: ['#1c1917', '#f97316', '#38bdf8', '#e5e7eb', '#7c2d12'],
     promptTags: '1girl, orange hair, pilot visor, white plugsuit, hangar background, dramatic rim light, upper body',
-    negativePrompt: 'blurry, extra limbs, watermark, text, lowres', estimatedCredits: 520,
+    negativePrompt: 'blurry, extra limbs, watermark, text, lowres', estimatedCredits: 520, tags: 'Anime, Sci-Fi, Mecha',
   },
   {
     id: 'sakura-ronin-04', title: 'Sakura Ronin', creatorHandle: 'petalblade_demo', referralCode: 'SAKURA-DEMO',
@@ -46,9 +47,20 @@ export const SEED_CARDS = [
     loraStack: [{ name: 'InkWash Edge (placeholder)', weight: 0.6 }, { name: 'Petal Storm (placeholder)', weight: 0.7 }],
     colorPalette: ['#1f0a14', '#831843', '#f9a8d4', '#fbcfe8', '#111827'],
     promptTags: '1girl, long black hair, pink eyes, crimson kimono, cherry blossom petals, hair ornament, upper body, calm expression',
-    negativePrompt: 'blurry, bad anatomy, watermark, text', estimatedCredits: 400,
+    negativePrompt: 'blurry, bad anatomy, watermark, text', estimatedCredits: 400, tags: 'Anime, Fantasy, Samurai',
   },
 ];
+
+export interface GalleryCard {
+  id: string; title: string; creatorHandle: string; referralCode: string; imageUrl: string; modelName: string; generatedWithModel: string | null;
+  loraStack: Array<{ name: string; weight: number }>; colorPalette: string[]; promptTags: string; negativePrompt: string; estimatedCredits: number; tags: string;
+}
+
+/** prisma/gallery.json is written by scripts/seed-images.ts. Missing file = no starter gallery. */
+export function loadGallery(): GalleryCard[] {
+  const file = new URL('./gallery.json', import.meta.url);
+  return existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as GalleryCard[]) : [];
+}
 
 async function main() {
   const prisma = new PrismaClient();
@@ -71,8 +83,16 @@ async function main() {
     prisma.experimentAssignment.deleteMany({ where: { isSynthetic: true } }),
     prisma.ocCard.deleteMany({ where: { isSynthetic: true, parentCardId: { not: null } } }),
   ]);
+  // The 4 experiment cards sit below the starter gallery in the newest-first feed.
+  const seedAt = new Date(Date.now() - 14 * 86_400_000);
   for (const c of SEED_CARDS) {
-    await prisma.ocCard.upsert({ where: { id: c.id }, create: { ...c, isSynthetic: true }, update: { ...c, isSynthetic: true } });
+    await prisma.ocCard.upsert({ where: { id: c.id }, create: { ...c, isSynthetic: true, createdAt: seedAt }, update: { ...c, isSynthetic: true, createdAt: seedAt } });
+  }
+  // Starter gallery: real generated images made once by scripts/seed-images.ts (example cards, flagged synthetic).
+  const gallery = loadGallery();
+  for (const [i, c] of gallery.entries()) {
+    const createdAt = new Date(Date.now() - (gallery.length - i) * 3_600_000);
+    await prisma.ocCard.upsert({ where: { id: c.id }, create: { ...c, isSynthetic: true, createdAt }, update: { ...c, isSynthetic: true } });
   }
 
   const now = Date.now();
@@ -154,7 +174,7 @@ async function main() {
   await prisma.demoAccount.createMany({ data: accounts });
   await prisma.funnelEvent.createMany({ data: events });
   await prisma.generationJob.createMany({ data: jobs });
-  console.log(`Seeded ${SEED_CARDS.length} cards and ${assignments.length} SYNTHETIC sessions (${events.length} events, ${jobs.length} generation jobs, ${cardsToCreate.length} shared remix cards).`);
+  console.log(`Seeded ${SEED_CARDS.length + gallery.length} cards and ${assignments.length} SYNTHETIC sessions (${events.length} events, ${jobs.length} generation jobs, ${cardsToCreate.length} shared remix cards).`);
   await prisma.$disconnect();
 }
 

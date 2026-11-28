@@ -3,7 +3,8 @@ import { escapeHtml } from './escape';
 
 export function describeCard(card: OcCard): string {
   const loras = Array.isArray(card.loraStack) ? card.loraStack.length : 0;
-  return `Remix @${card.creatorHandle}'s OC: ${loras} LoRA${loras === 1 ? '' : 's'}, ${card.estimatedCredits} credits (placeholder values)`;
+  const prompt = card.promptTags.length > 90 ? `${card.promptTags.slice(0, 87)}…` : card.promptTags;
+  return `Remix @${card.creatorHandle}'s OC (${loras} style${loras === 1 ? '' : 's'}): ${prompt}`;
 }
 
 /** Build the per-card <head> tags. Every value is HTML-escaped: titles/handles are user-controlled. */

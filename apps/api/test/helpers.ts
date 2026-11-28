@@ -12,7 +12,7 @@ import { SEED_CARDS } from '../prisma/seed';
 export const prisma = new PrismaClient({ datasources: { db: { url: process.env.TEST_DATABASE_URL } } });
 
 export async function resetDb() {
-  await prisma.$executeRawUnsafe('TRUNCATE funnel_event, generation_job, demo_account, experiment_assignment, oc_card');
+  await prisma.$executeRawUnsafe('TRUNCATE funnel_event, generation_job, demo_account, experiment_assignment, oc_card, app_user, auth_session');
   for (const c of SEED_CARDS) await prisma.ocCard.create({ data: { ...c, isSynthetic: true } });
 }
 
@@ -33,7 +33,7 @@ export interface Harness {
   published: unknown[];
   logs: string[];
   storageDir: string;
-  gql: <T = Record<string, unknown>>(query: string, variables?: Record<string, unknown>) => Promise<{ data?: T; errors?: Array<{ message: string; extensions?: { code?: string } }> }>;
+  gql: <T = Record<string, unknown>>(query: string, variables?: Record<string, unknown>, token?: string) => Promise<{ data?: T; errors?: Array<{ message: string; extensions?: { code?: string } }> }>;
 }
 
 export function makeHarness(cfgOverrides: Partial<AppConfig> = {}): Harness {
@@ -58,8 +58,10 @@ export function makeHarness(cfgOverrides: Partial<AppConfig> = {}): Harness {
     { prisma, cfg, generator, pubsub, storageDir, webDistDir: '/nonexistent', publicDir: path.resolve(import.meta.dirname, '../../web/public') },
     { fontDir: path.resolve(import.meta.dirname, '../assets/fonts'), serveWeb: false },
   );
-  const gql: Harness['gql'] = async (query, variables) => {
-    const res = await app.request('/graphql', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ query, variables }) });
+  const gql: Harness['gql'] = async (query, variables, token) => {
+    const headers: Record<string, string> = { 'content-type': 'application/json' };
+    if (token) headers.authorization = `Bearer ${token}`;
+    const res = await app.request('/graphql', { method: 'POST', headers, body: JSON.stringify({ query, variables }) });
     return res.json();
   };
   return { app, calls, setFetch: (f) => (impl = f), published, logs, storageDir, gql };

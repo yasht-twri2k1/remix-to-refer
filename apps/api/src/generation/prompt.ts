@@ -1,4 +1,5 @@
 import type { OcCard } from '@prisma/client';
+import { describePalette } from '@r2r/shared';
 
 export const STYLE_SUFFIX = 'anime illustration, clean line art, cel shading';
 
@@ -15,7 +16,7 @@ export interface Modifiers {
 
 export class PromptError extends Error {}
 
-export function buildPrompt(card: OcCard, modifiers: Modifiers | null | undefined, promptOverride: string | null | undefined, maxChars: number): string {
+export function buildPrompt(card: OcCard, modifiers: Modifiers | null | undefined, promptOverride: string | null | undefined, maxChars: number, palette: readonly string[] = []): string {
   const override = promptOverride?.trim();
   if (override && override.length > maxChars) throw new PromptError(`Prompt is too long (max ${maxChars} characters).`);
   if (override && BLOCKLIST.some((r) => r.test(override))) throw new PromptError('This prompt was refused by the content filter.');
@@ -29,6 +30,8 @@ export function buildPrompt(card: OcCard, modifiers: Modifiers | null | undefine
   const light = modifiers?.lighting ? LIGHTING[modifiers.lighting] : undefined;
   if (exp) parts.push(exp);
   if (light) parts.push(light);
+  const pal = describePalette(palette);
+  if (pal) parts.push(pal);
   parts.push(STYLE_SUFFIX);
   let prompt = parts.join(', ');
   if (!override && card.negativePrompt.trim()) prompt += `. Avoid: ${card.negativePrompt.trim()}`;

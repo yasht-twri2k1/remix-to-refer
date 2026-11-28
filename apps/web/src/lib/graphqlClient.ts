@@ -7,7 +7,10 @@ export class GqlError extends Error {
 export async function gql<T>(query: string, variables: Record<string, unknown> = {}, signal?: AbortSignal): Promise<T> {
   let res: Response;
   try {
-    res = await fetch('/graphql', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ query, variables }), signal });
+    const token = localStorage.getItem('r2r.authToken');
+    const headers: Record<string, string> = { 'content-type': 'application/json' };
+    if (token) headers.authorization = 'Bearer ' + token;
+    res = await fetch('/graphql', { method: 'POST', headers, body: JSON.stringify({ query, variables }), signal });
   } catch (e) {
     if ((e as Error).name === 'AbortError') throw e;
     throw new GqlError("Can't reach the API server. Is it running?", 'NETWORK');
@@ -22,12 +25,12 @@ export async function gql<T>(query: string, variables: Record<string, unknown> =
 }
 
 export const CARD_FIELDS = `id title creatorHandle referralCode imageUrl modelName generatedWithModel loraStack{ name weight }
-  colorPalette promptTags negativePrompt estimatedCredits parentCardId isSynthetic createdAt shareUrl ogImageUrl`;
+  colorPalette promptTags negativePrompt estimatedCredits parentCardId parentTitle tags remixCount isSynthetic createdAt shareUrl ogImageUrl`;
 
 export interface OcCard {
   id: string; title: string; creatorHandle: string; referralCode: string; imageUrl: string; modelName: string;
   generatedWithModel: string | null; loraStack: Array<{ name: string; weight: number }>; colorPalette: string[];
-  promptTags: string; negativePrompt: string; estimatedCredits: number; parentCardId: string | null; isSynthetic: boolean;
+  promptTags: string; negativePrompt: string; estimatedCredits: number; parentCardId: string | null; parentTitle: string | null; tags: string[]; remixCount: number; isSynthetic: boolean;
   createdAt: string; shareUrl: string; ogImageUrl: string;
 }
 

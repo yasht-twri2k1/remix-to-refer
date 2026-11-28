@@ -71,10 +71,10 @@ export class OgRenderer {
             : h('div', { display: 'flex', margin: 'auto', fontSize: 28, color: '#6B7280' }, 'Artwork unavailable')),
       h('div', { display: 'flex', flexDirection: 'column', width: 530, height: 550, justifyContent: 'space-between' }, [
         h('div', { display: 'flex', flexDirection: 'column', gap: 16 }, [
-          h('div', { display: 'flex', fontSize: 22, color: '#22D3EE', fontWeight: 700, letterSpacing: 2 }, 'OC RECIPE CARD'),
+          h('div', { display: 'flex', fontSize: 22, color: '#22D3EE', fontWeight: 700, letterSpacing: 2 }, card.parentCardId ? 'SHARED REMIX' : 'OC RECIPE CARD'),
           h('div', { display: 'flex', fontSize: 50, fontWeight: 800, lineHeight: 1.1 }, title),
           h('div', { display: 'flex', fontSize: 28, color: '#A78BFA' }, `@${card.creatorHandle}`),
-          h('div', { display: 'flex', fontSize: 22, color: '#9CA3AF' }, `${loras.length} LoRA${loras.length === 1 ? '' : 's'} · ${card.estimatedCredits} credits (placeholder)`),
+          h('div', { display: 'flex', fontSize: 22, color: '#9CA3AF' }, `${loras.length} style${loras.length === 1 ? '' : 's'} · ${card.estimatedCredits} credits (placeholder)`),
           h('div', { display: 'flex', gap: 12, marginTop: 8 }, palette.map((c) => h('div', { width: 56, height: 56, borderRadius: 14, background: c, border: '2px solid #2A3045' }))),
         ]),
         h('div', { display: 'flex', alignItems: 'center', justifyContent: 'space-between' }, [

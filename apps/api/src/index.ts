@@ -23,7 +23,7 @@ const app = createApp(
   {
     prisma, cfg, generator, pubsub: makePubSub(),
     storageDir: path.join(apiRoot, 'storage', 'generated'),
-    webDistDir: path.resolve(apiRoot, '..', 'web', 'dist'),
+    webDistDir: process.env.WEB_DIST_DIR ? path.resolve(process.env.WEB_DIST_DIR) : path.resolve(apiRoot, '..', 'web', 'dist'),
     publicDir: path.resolve(apiRoot, '..', 'web', 'public'),
   },
   { fontDir: path.join(apiRoot, 'assets', 'fonts'), serveWeb: process.env.SERVE_WEB !== '0' },

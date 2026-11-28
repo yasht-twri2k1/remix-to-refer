@@ -1,0 +1,806 @@
+[
+  {
+    "id": "g01-rooftop-dreamer",
+    "title": "Rooftop Dreamer",
+    "creatorHandle": "skyline_mika",
+    "referralCode": "GAL-01",
+    "imageUrl": "/gallery/g01-rooftop-dreamer.jpg",
+    "modelName": "DemoAnime-XL (placeholder)",
+    "generatedWithModel": "black-forest-labs/flux-3-image-klein",
+    "loraStack": [
+      {
+        "name": "Cinematic Depth",
+        "weight": 0.8
+      }
+    ],
+    "colorPalette": [
+      "#373539",
+      "#171c24",
+      "#47577a",
+      "#f3b989",
+      "#756577"
+    ],
+    "promptTags": "1girl, short teal hair, oversized hoodie, sitting on a city rooftop at dusk, headphones, wind in hair, warm sunset sky",
+    "negativePrompt": "blurry, extra fingers, watermark, text, lowres",
+    "estimatedCredits": 400,
+    "tags": "Anime, Slice of Life"
+  },
+  {
+    "id": "g02-ember-knight",
+    "title": "Ember Knight",
+    "creatorHandle": "forge_and_quill",
+    "referralCode": "GAL-02",
+    "imageUrl": "/gallery/g02-ember-knight.jpg",
+    "modelName": "DemoAnime-XL (placeholder)",
+    "generatedWithModel": "black-forest-labs/flux-3-image-klein",
+    "loraStack": [
+      {
+        "name": "Dark Fantasy",
+        "weight": 0.8
+      }
+    ],
+    "colorPalette": [
+      "#1a1916",
+      "#3b3733",
+      "#665b54",
+      "#867469",
+      "#561a19"
+    ],
+    "promptTags": "1boy, knight in ornate crimson armor, flaming sword, embers in the air, ruined castle background, heroic pose",
+    "negativePrompt": "blurry, extra fingers, watermark, text, lowres",
+    "estimatedCredits": 430,
+    "tags": "Fantasy, Anime"
+  },
+  {
+    "id": "g03-tea-shop-cat",
+    "title": "Tea Shop Familiar",
+    "creatorHandle": "matcha_moth",
+    "referralCode": "GAL-03",
+    "imageUrl": "/gallery/g03-tea-shop-cat.jpg",
+    "modelName": "DemoAnime-XL (placeholder)",
+    "generatedWithModel": "black-forest-labs/flux-3-image-klein",
+    "loraStack": [
+      {
+        "name": "SoftPastel",
+        "weight": 0.8
+      }
+    ],
+    "colorPalette": [
+      "#573b27",
+      "#a58a76",
+      "#67594a",
+      "#976946",
+      "#2b2319"
+    ],
+    "promptTags": "1girl, cat ears, apron, serving tea in a cozy wooden tea shop, steam, potted plants, soft morning light",
+    "negativePrompt": "blurry, extra fingers, watermark, text, lowres",
+    "estimatedCredits": 460,
+    "tags": "Anime, Cozy"
+  },
+  {
+    "id": "g04-neon-courier",
+    "title": "Neon Courier",
+    "creatorHandle": "gridrunner",
+    "referralCode": "GAL-04",
+    "imageUrl": "/gallery/g04-neon-courier.jpg",
+    "modelName": "DemoAnime-XL (placeholder)",
+    "generatedWithModel": "black-forest-labs/flux-3-image-klein",
+    "loraStack": [
+      {
+        "name": "NeonLineart",
+        "weight": 0.8
+      },
+      {
+        "name": "HoloGlow",
+        "weight": 0.6
+      }
+    ],
+    "colorPalette": [
+      "#373a46",
+      "#15171a",
+      "#485868",
+      "#6a7587",
+      "#9395a7"
+    ],
+    "promptTags": "1girl, cyberpunk courier on a hover bike, rain-soaked neon street, reflective jacket, motion blur",
+    "negativePrompt": "blurry, extra fingers, watermark, text, lowres",
+    "estimatedCredits": 490,
+    "tags": "Sci-Fi, Cyberpunk"
+  },
+  {
+    "id": "g05-moon-library",
+    "title": "Moonlit Library",
+    "creatorHandle": "inkwell_owl",
+    "referralCode": "GAL-05",
+    "imageUrl": "/gallery/g05-moon-library.jpg",
+    "modelName": "DemoAnime-XL (placeholder)",
+    "generatedWithModel": "black-forest-labs/flux-3-image-klein",
+    "loraStack": [
+      {
+        "name": "Cinematic Depth",
+        "weight": 0.8
+      }
+    ],
+    "colorPalette": [
+      "#171619",
+      "#383a48",
+      "#475777",
+      "#776865",
+      "#998676"
+    ],
+    "promptTags": "vast magical library at night, floating books, moonlight through tall arched windows, spiral staircases, no humans",
+    "negativePrompt": "blurry, extra fingers, watermark, text, lowres",
+    "estimatedCredits": 520,
+    "tags": "Fantasy, Scenery"
+  },
+  {
+    "id": "g06-mecha-sunrise",
+    "title": "Titan at Sunrise",
+    "creatorHandle": "gearheart_demo",
+    "referralCode": "GAL-06",
+    "imageUrl": "/gallery/g06-mecha-sunrise.jpg",
+    "modelName": "DemoAnime-XL (placeholder)",
+    "generatedWithModel": "black-forest-labs/flux-3-image-klein",
+    "loraStack": [
+      {
+        "name": "HardSurface Mech",
+        "weight": 0.8
+      },
+      {
+        "name": "WarmRim Light",
+        "weight": 0.6
+      }
+    ],
+    "colorPalette": [
+      "#080705",
+      "#787987",
+      "#292727",
+      "#f6a669",
+      "#454448"
+    ],
+    "promptTags": "giant white and orange mecha kneeling on a cliff at sunrise, tiny pilot standing on its hand, clouds below",
+    "negativePrompt": "blurry, extra fingers, watermark, text, lowres",
+    "estimatedCredits": 400,
+    "tags": "Sci-Fi, Mecha"
+  },
+  {
+    "id": "g07-forest-spirit",
+    "title": "Forest Spirit",
+    "creatorHandle": "mossy_lantern",
+    "referralCode": "GAL-07",
+    "imageUrl": "/gallery/g07-forest-spirit.jpg",
+    "modelName": "DemoAnime-XL (placeholder)",
+    "generatedWithModel": "black-forest-labs/flux-3-image-klein",
+    "loraStack": [
+      {
+        "name": "Watercolor Bloom",
+        "weight": 0.8
+      }
+    ],
+    "colorPalette": [
+      "#f3e6d8",
+      "#485739",
+      "#757847",
+      "#879779",
+      "#657779"
+    ],
+    "promptTags": "1girl, forest spirit with antlers and leaf dress, glowing fireflies, ancient mossy forest, mystical atmosphere",
+    "negativePrompt": "blurry, extra fingers, watermark, text, lowres",
+    "estimatedCredits": 430,
+    "tags": "Fantasy, Anime"
+  },
+  {
+    "id": "g08-manga-duel",
+    "title": "Rival Duel",
+    "creatorHandle": "screentone_sora",
+    "referralCode": "GAL-08",
+    "imageUrl": "/gallery/g08-manga-duel.jpg",
+    "modelName": "DemoAnime-XL (placeholder)",
+    "generatedWithModel": "black-forest-labs/flux-3-image-klein",
+    "loraStack": [
+      {
+        "name": "Manga Screentone",
+        "weight": 0.8
+      }
+    ],
+    "colorPalette": [
+      "#040404",
+      "#e8e8e8",
+      "#979797",
+      "#373737",
+      "#c8c8c8"
+    ],
+    "promptTags": "two rival swordsmen clashing blades, dynamic action pose, speed lines, dramatic close up",
+    "negativePrompt": "blurry, extra fingers, watermark, text, lowres",
+    "estimatedCredits": 460,
+    "tags": "Manga, Action"
+  },
+  {
+    "id": "g09-manhwa-prince",
+    "title": "The Exiled Prince",
+    "creatorHandle": "webtoon_rei",
+    "referralCode": "GAL-09",
+    "imageUrl": "/gallery/g09-manhwa-prince.jpg",
+    "modelName": "DemoAnime-XL (placeholder)",
+    "generatedWithModel": "black-forest-labs/flux-3-image-klein",
+    "loraStack": [
+      {
+        "name": "Manhwa Gloss",
+        "weight": 0.8
+      }
+    ],
+    "colorPalette": [
+      "#181719",
+      "#373337",
+      "#495677",
+      "#6579a7",
+      "#d7c3b7"
+    ],
+    "promptTags": "1boy, silver haired prince in a dark royal coat, cold expression, palace balcony at night, falling snow",
+    "negativePrompt": "blurry, extra fingers, watermark, text, lowres",
+    "estimatedCredits": 490,
+    "tags": "Manhwa, Fantasy"
+  },
+  {
+    "id": "g10-chibi-bakery",
+    "title": "Chibi Bakery",
+    "creatorHandle": "sugar_pixel",
+    "referralCode": "GAL-10",
+    "imageUrl": "/gallery/g10-chibi-bakery.jpg",
+    "modelName": "DemoAnime-XL (placeholder)",
+    "generatedWithModel": "black-forest-labs/flux-3-image-klein",
+    "loraStack": [
+      {
+        "name": "Chibi Pop",
+        "weight": 0.8
+      },
+      {
+        "name": "SoftPastel",
+        "weight": 0.6
+      }
+    ],
+    "colorPalette": [
+      "#f6e9d8",
+      "#e8c8a8",
+      "#a9b5c8",
+      "#965834",
+      "#b7957a"
+    ],
+    "promptTags": "three chibi bakers decorating a giant strawberry cake, flour clouds, pastel kitchen",
+    "negativePrompt": "blurry, extra fingers, watermark, text, lowres",
+    "estimatedCredits": 520,
+    "tags": "Anime, Cute"
+  },
+  {
+    "id": "g11-star-witch",
+    "title": "Comet Witch",
+    "creatorHandle": "moonquill_demo",
+    "referralCode": "GAL-11",
+    "imageUrl": "/gallery/g11-star-witch.jpg",
+    "modelName": "DemoAnime-XL (placeholder)",
+    "generatedWithModel": "black-forest-labs/flux-3-image-klein",
+    "loraStack": [
+      {
+        "name": "StarDust FX",
+        "weight": 0.8
+      }
+    ],
+    "colorPalette": [
+      "#0c1327",
+      "#263659",
+      "#58688a",
+      "#553679",
+      "#dbd2ce"
+    ],
+    "promptTags": "young sorceress in a pointed hat flying on a broomstick through a starry night sky, long braided purple hair, glowing comet, quiet town far below",
+    "negativePrompt": "blurry, extra fingers, watermark, text, lowres",
+    "estimatedCredits": 400,
+    "tags": "Fantasy, Anime"
+  },
+  {
+    "id": "g12-desert-nomad",
+    "title": "Desert Nomad",
+    "creatorHandle": "dune_sketch",
+    "referralCode": "GAL-12",
+    "imageUrl": "/gallery/g12-desert-nomad.jpg",
+    "modelName": "DemoAnime-XL (placeholder)",
+    "generatedWithModel": "black-forest-labs/flux-3-image-klein",
+    "loraStack": [
+      {
+        "name": "Cinematic Depth",
+        "weight": 0.8
+      }
+    ],
+    "colorPalette": [
+      "#784c25",
+      "#d8b887",
+      "#d79a56",
+      "#a77749",
+      "#f7d797"
+    ],
+    "promptTags": "1girl, desert nomad with scarf and goggles, riding a large lizard mount, golden dunes, heat haze",
+    "negativePrompt": "blurry, extra fingers, watermark, text, lowres",
+    "estimatedCredits": 430,
+    "tags": "Fantasy, Adventure"
+  },
+  {
+    "id": "g13-ocean-city",
+    "title": "Sunken City",
+    "creatorHandle": "tidepool_art",
+    "referralCode": "GAL-13",
+    "imageUrl": "/gallery/g13-ocean-city.jpg",
+    "modelName": "DemoAnime-XL (placeholder)",
+    "generatedWithModel": "black-forest-labs/flux-3-image-klein",
+    "loraStack": [
+      {
+        "name": "Cinematic Depth",
+        "weight": 0.8
+      }
+    ],
+    "colorPalette": [
+      "#286986",
+      "#4796a9",
+      "#18445b",
+      "#86cacb",
+      "#495757"
+    ],
+    "promptTags": "underwater ruined city, light rays from the surface, schools of glowing fish, coral covered towers, no humans",
+    "negativePrompt": "blurry, extra fingers, watermark, text, lowres",
+    "estimatedCredits": 460,
+    "tags": "Scenery, Fantasy, Wallpaper"
+  },
+  {
+    "id": "g14-samurai-rain",
+    "title": "Rain Ronin",
+    "creatorHandle": "petalblade_demo",
+    "referralCode": "GAL-14",
+    "imageUrl": "/gallery/g14-samurai-rain.jpg",
+    "modelName": "DemoAnime-XL (placeholder)",
+    "generatedWithModel": "black-forest-labs/flux-3-image-klein",
+    "loraStack": [
+      {
+        "name": "InkWash Edge",
+        "weight": 0.8
+      }
+    ],
+    "colorPalette": [
+      "#151818",
+      "#373838",
+      "#575857",
+      "#ede8e4",
+      "#6a7886"
+    ],
+    "promptTags": "1boy, wandering samurai with straw hat in heavy rain, katana, lantern lit village street at night",
+    "negativePrompt": "blurry, extra fingers, watermark, text, lowres",
+    "estimatedCredits": 490,
+    "tags": "Anime, Samurai"
+  },
+  {
+    "id": "g15-space-cafe",
+    "title": "Orbital Cafe",
+    "creatorHandle": "gridrunner",
+    "referralCode": "GAL-15",
+    "imageUrl": "/gallery/g15-space-cafe.jpg",
+    "modelName": "DemoAnime-XL (placeholder)",
+    "generatedWithModel": "black-forest-labs/flux-3-image-klein",
+    "loraStack": [
+      {
+        "name": "HoloGlow",
+        "weight": 0.8
+      }
+    ],
+    "colorPalette": [
+      "#572914",
+      "#0c1418",
+      "#675547",
+      "#986745",
+      "#283945"
+    ],
+    "promptTags": "1girl, barista in a space station cafe, large window showing earth, floating coffee droplets, warm interior",
+    "negativePrompt": "blurry, extra fingers, watermark, text, lowres",
+    "estimatedCredits": 520,
+    "tags": "Sci-Fi, Cozy"
+  },
+  {
+    "id": "g16-idol-stage",
+    "title": "Encore",
+    "creatorHandle": "stagelight_yui",
+    "referralCode": "GAL-16",
+    "imageUrl": "/gallery/g16-idol-stage.jpg",
+    "modelName": "DemoAnime-XL (placeholder)",
+    "generatedWithModel": "black-forest-labs/flux-3-image-klein",
+    "loraStack": [
+      {
+        "name": "StarDust FX",
+        "weight": 0.8
+      }
+    ],
+    "colorPalette": [
+      "#070917",
+      "#181c45",
+      "#f9f7f7",
+      "#383877",
+      "#eac8d6"
+    ],
+    "promptTags": "1girl, idol singer on stage, sparkling frilly outfit, microphone, crowd glow sticks, confetti",
+    "negativePrompt": "blurry, extra fingers, watermark, text, lowres",
+    "estimatedCredits": 400,
+    "tags": "Anime, Idol"
+  },
+  {
+    "id": "g17-dragon-rider",
+    "title": "Sky Dragon Rider",
+    "creatorHandle": "forge_and_quill",
+    "referralCode": "GAL-17",
+    "imageUrl": "/gallery/g17-dragon-rider.jpg",
+    "modelName": "DemoAnime-XL (placeholder)",
+    "generatedWithModel": "black-forest-labs/flux-3-image-klein",
+    "loraStack": [
+      {
+        "name": "Dark Fantasy",
+        "weight": 0.8
+      }
+    ],
+    "colorPalette": [
+      "#b7bbc5",
+      "#6a7489",
+      "#d9d7d5",
+      "#8a94a7",
+      "#162539"
+    ],
+    "promptTags": "young rider on a huge azure dragon flying above the clouds, flowing cape, dramatic sky",
+    "negativePrompt": "blurry, extra fingers, watermark, text, lowres",
+    "estimatedCredits": 430,
+    "tags": "Fantasy, Action"
+  },
+  {
+    "id": "g18-school-festival",
+    "title": "Festival Night",
+    "creatorHandle": "skyline_mika",
+    "referralCode": "GAL-18",
+    "imageUrl": "/gallery/g18-school-festival.jpg",
+    "modelName": "DemoAnime-XL (placeholder)",
+    "generatedWithModel": "black-forest-labs/flux-3-image-klein",
+    "loraStack": [
+      {
+        "name": "SoftPastel",
+        "weight": 0.8
+      }
+    ],
+    "colorPalette": [
+      "#a7bac4",
+      "#687596",
+      "#e8b3ab",
+      "#495576",
+      "#d9a779"
+    ],
+    "promptTags": "two friends in yukata at a summer festival, fireworks overhead, paper lanterns, cotton candy",
+    "negativePrompt": "blurry, extra fingers, watermark, text, lowres",
+    "estimatedCredits": 460,
+    "tags": "Anime, Slice of Life"
+  },
+  {
+    "id": "g19-cyber-samurai",
+    "title": "Chrome Samurai",
+    "creatorHandle": "neonfox_demo",
+    "referralCode": "GAL-19",
+    "imageUrl": "/gallery/g19-cyber-samurai.jpg",
+    "modelName": "DemoAnime-XL (placeholder)",
+    "generatedWithModel": "black-forest-labs/flux-3-image-klein",
+    "loraStack": [
+      {
+        "name": "NeonLineart",
+        "weight": 0.8
+      },
+      {
+        "name": "Decal Pack",
+        "weight": 0.6
+      }
+    ],
+    "colorPalette": [
+      "#070605",
+      "#272938",
+      "#374657",
+      "#278996",
+      "#586369"
+    ],
+    "promptTags": "1girl, cybernetic samurai with glowing katana, chrome armor plates, neon pagoda city at night",
+    "negativePrompt": "blurry, extra fingers, watermark, text, lowres",
+    "estimatedCredits": 490,
+    "tags": "Sci-Fi, Cyberpunk, Samurai"
+  },
+  {
+    "id": "g20-cozy-room",
+    "title": "Rainy Day Room",
+    "creatorHandle": "matcha_moth",
+    "referralCode": "GAL-20",
+    "imageUrl": "/gallery/g20-cozy-room.jpg",
+    "modelName": "DemoAnime-XL (placeholder)",
+    "generatedWithModel": "black-forest-labs/flux-3-image-klein",
+    "loraStack": [
+      {
+        "name": "Watercolor Bloom",
+        "weight": 0.8
+      }
+    ],
+    "colorPalette": [
+      "#777979",
+      "#f3ece3",
+      "#b6a997",
+      "#373936",
+      "#5a5447"
+    ],
+    "promptTags": "cozy anime bedroom on a rainy day, desk with lamp and books, cat sleeping on the bed, rain on the window, no humans",
+    "negativePrompt": "blurry, extra fingers, watermark, text, lowres",
+    "estimatedCredits": 520,
+    "tags": "Cozy, Scenery, Wallpaper"
+  },
+  {
+    "id": "g21-alchemist",
+    "title": "The Alchemist",
+    "creatorHandle": "inkwell_owl",
+    "referralCode": "GAL-21",
+    "imageUrl": "/gallery/g21-alchemist.jpg",
+    "modelName": "DemoAnime-XL (placeholder)",
+    "generatedWithModel": "black-forest-labs/flux-3-image-klein",
+    "loraStack": [
+      {
+        "name": "Cinematic Depth",
+        "weight": 0.8
+      }
+    ],
+    "colorPalette": [
+      "#27170c",
+      "#574638",
+      "#876b54",
+      "#d5b89a",
+      "#b97b55"
+    ],
+    "promptTags": "1girl, alchemist with round glasses mixing glowing potions, cluttered workshop, bubbling flasks",
+    "negativePrompt": "blurry, extra fingers, watermark, text, lowres",
+    "estimatedCredits": 400,
+    "tags": "Fantasy, Anime"
+  },
+  {
+    "id": "g22-sky-islands",
+    "title": "Sky Islands",
+    "creatorHandle": "dune_sketch",
+    "referralCode": "GAL-22",
+    "imageUrl": "/gallery/g22-sky-islands.jpg",
+    "modelName": "DemoAnime-XL (placeholder)",
+    "generatedWithModel": "black-forest-labs/flux-3-image-klein",
+    "loraStack": [
+      {
+        "name": "Cinematic Depth",
+        "weight": 0.8
+      }
+    ],
+    "colorPalette": [
+      "#6994b8",
+      "#d8d9d7",
+      "#a7bac9",
+      "#f8f5e6",
+      "#384648"
+    ],
+    "promptTags": "floating islands with waterfalls pouring into the sky, airships, bright blue sky, fluffy clouds, no humans",
+    "negativePrompt": "blurry, extra fingers, watermark, text, lowres",
+    "estimatedCredits": 430,
+    "tags": "Scenery, Fantasy, Wallpaper"
+  },
+  {
+    "id": "g23-game-hero",
+    "title": "Pixel Quest Hero",
+    "creatorHandle": "sugar_pixel",
+    "referralCode": "GAL-23",
+    "imageUrl": "/gallery/g23-game-hero.jpg",
+    "modelName": "DemoAnime-XL (placeholder)",
+    "generatedWithModel": "black-forest-labs/flux-3-image-klein",
+    "loraStack": [
+      {
+        "name": "Cinematic Depth",
+        "weight": 0.8
+      }
+    ],
+    "colorPalette": [
+      "#454948",
+      "#382716",
+      "#a5845b",
+      "#763929",
+      "#979997"
+    ],
+    "promptTags": "game key art, young adventurer with oversized sword and backpack, treasure map, fantasy town behind",
+    "negativePrompt": "blurry, extra fingers, watermark, text, lowres",
+    "estimatedCredits": 460,
+    "tags": "Gaming, Fantasy"
+  },
+  {
+    "id": "g24-ad-sneaker",
+    "title": "Sky Sneaker Ad",
+    "creatorHandle": "studio_brightline",
+    "referralCode": "GAL-24",
+    "imageUrl": "/gallery/g24-ad-sneaker.jpg",
+    "modelName": "DemoAnime-XL (placeholder)",
+    "generatedWithModel": "black-forest-labs/flux-3-image-klein",
+    "loraStack": [
+      {
+        "name": "NeonLineart",
+        "weight": 0.8
+      }
+    ],
+    "colorPalette": [
+      "#f23635",
+      "#081655",
+      "#fbfaf8",
+      "#f7d42a",
+      "#050507"
+    ],
+    "promptTags": "commercial poster, anime girl jumping mid-air wearing bright futuristic sneakers, bold color blocks, dynamic composition",
+    "negativePrompt": "blurry, extra fingers, watermark, text, lowres",
+    "estimatedCredits": 490,
+    "tags": "Commercial, Anime"
+  },
+  {
+    "id": "g25-snow-fox",
+    "title": "Snow Fox Shrine",
+    "creatorHandle": "neonfox_demo",
+    "referralCode": "GAL-25",
+    "imageUrl": "/gallery/g25-snow-fox.jpg",
+    "modelName": "DemoAnime-XL (placeholder)",
+    "generatedWithModel": "black-forest-labs/flux-3-image-klein",
+    "loraStack": [
+      {
+        "name": "FoxEars v2",
+        "weight": 0.8
+      },
+      {
+        "name": "SoftPastel",
+        "weight": 0.6
+      }
+    ],
+    "colorPalette": [
+      "#f8f6f5",
+      "#e7d9d7",
+      "#b8b7c9",
+      "#ca5946",
+      "#8794ac"
+    ],
+    "promptTags": "1girl, fox girl shrine maiden in snow, red torii gate, white kimono, falling snowflakes, breath mist",
+    "negativePrompt": "blurry, extra fingers, watermark, text, lowres",
+    "estimatedCredits": 520,
+    "tags": "Anime, Fantasy"
+  },
+  {
+    "id": "g26-detective",
+    "title": "Midnight Detective",
+    "creatorHandle": "screentone_sora",
+    "referralCode": "GAL-26",
+    "imageUrl": "/gallery/g26-detective.jpg",
+    "modelName": "DemoAnime-XL (placeholder)",
+    "generatedWithModel": "black-forest-labs/flux-3-image-klein",
+    "loraStack": [
+      {
+        "name": "Manga Screentone",
+        "weight": 0.8
+      }
+    ],
+    "colorPalette": [
+      "#060606",
+      "#585755",
+      "#282727",
+      "#787776",
+      "#989796"
+    ],
+    "promptTags": "1boy, detective in a trench coat under a streetlamp, foggy alley, holding a clue, noir mood",
+    "negativePrompt": "blurry, extra fingers, watermark, text, lowres",
+    "estimatedCredits": 400,
+    "tags": "Manga, Mystery"
+  },
+  {
+    "id": "g27-garden-tea",
+    "title": "Garden Tea Party",
+    "creatorHandle": "webtoon_rei",
+    "referralCode": "GAL-27",
+    "imageUrl": "/gallery/g27-garden-tea.jpg",
+    "modelName": "DemoAnime-XL (placeholder)",
+    "generatedWithModel": "black-forest-labs/flux-3-image-klein",
+    "loraStack": [
+      {
+        "name": "Manhwa Gloss",
+        "weight": 0.8
+      }
+    ],
+    "colorPalette": [
+      "#363a28",
+      "#c5968a",
+      "#a87669",
+      "#575837",
+      "#680a17"
+    ],
+    "promptTags": "1girl, noble lady at a garden tea party, roses, lace parasol, elegant dress, afternoon sun",
+    "negativePrompt": "blurry, extra fingers, watermark, text, lowres",
+    "estimatedCredits": 430,
+    "tags": "Manhwa, Cozy"
+  },
+  {
+    "id": "g28-mech-hangar",
+    "title": "Hangar Bay 7",
+    "creatorHandle": "gearheart_demo",
+    "referralCode": "GAL-28",
+    "imageUrl": "/gallery/g28-mech-hangar.jpg",
+    "modelName": "DemoAnime-XL (placeholder)",
+    "generatedWithModel": "black-forest-labs/flux-3-image-klein",
+    "loraStack": [
+      {
+        "name": "HardSurface Mech",
+        "weight": 0.8
+      },
+      {
+        "name": "Decal Pack",
+        "weight": 0.6
+      }
+    ],
+    "colorPalette": [
+      "#080805",
+      "#282826",
+      "#59544a",
+      "#7a7368",
+      "#a79a88"
+    ],
+    "promptTags": "1girl, mechanic with wrench sitting on the shoulder of a parked mecha in a busy hangar, sparks, warning lights",
+    "negativePrompt": "blurry, extra fingers, watermark, text, lowres",
+    "estimatedCredits": 460,
+    "tags": "Sci-Fi, Mecha"
+  },
+  {
+    "id": "g29-aurora",
+    "title": "Aurora Watch",
+    "creatorHandle": "tidepool_art",
+    "referralCode": "GAL-29",
+    "imageUrl": "/gallery/g29-aurora.jpg",
+    "modelName": "DemoAnime-XL (placeholder)",
+    "generatedWithModel": "black-forest-labs/flux-3-image-klein",
+    "loraStack": [
+      {
+        "name": "Cinematic Depth",
+        "weight": 0.8
+      }
+    ],
+    "colorPalette": [
+      "#172537",
+      "#58749b",
+      "#3a5778",
+      "#a7b8d7",
+      "#7a94ba"
+    ],
+    "promptTags": "girl and her dog watching the aurora from a snowy hill, small cabin with warm light, stars, wide shot",
+    "negativePrompt": "blurry, extra fingers, watermark, text, lowres",
+    "estimatedCredits": 490,
+    "tags": "Scenery, Wallpaper"
+  },
+  {
+    "id": "g30-petal-dancer",
+    "title": "Petal Dancer",
+    "creatorHandle": "petalblade_demo",
+    "referralCode": "GAL-30",
+    "imageUrl": "/gallery/g30-petal-dancer.jpg",
+    "modelName": "DemoAnime-XL (placeholder)",
+    "generatedWithModel": "black-forest-labs/flux-3-image-klein",
+    "loraStack": [
+      {
+        "name": "Petal Storm",
+        "weight": 0.8
+      }
+    ],
+    "colorPalette": [
+      "#f8e9e6",
+      "#e9c7c8",
+      "#d8a7a9",
+      "#888658",
+      "#4a5744"
+    ],
+    "promptTags": "1girl, dancer with flowing pink ribbons, cherry blossom petals swirling, spring park, graceful spin",
+    "negativePrompt": "blurry, extra fingers, watermark, text, lowres",
+    "estimatedCredits": 520,
+    "tags": "Anime, Fantasy"
+  }
+]

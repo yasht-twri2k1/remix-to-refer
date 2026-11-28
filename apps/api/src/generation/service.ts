@@ -3,7 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { Prisma } from '@prisma/client';
 import type { FunnelEvent } from '@prisma/client';
-import { demoConfig, onceKey } from '@r2r/shared';
+import { demoConfig, HEX_RE, onceKey, styleById } from '@r2r/shared';
 import type { AppDeps } from '../context';
 import { userError } from '../errors';
 import { insertEvent } from '../events';
@@ -16,6 +16,12 @@ export interface GenerateArgs {
   sessionId: string;
   modifiers?: Modifiers | null;
   promptOverride?: string | null;
+  /** Hex colours the user picked; described in words in the prompt. */
+  palette?: string[] | null;
+  /** Prompt-style chip ids the user clicked (their text is already in the prompt box). Recorded for the shared card. */
+  styleIds?: string[] | null;
+  /** Signed-in user, if any. Accounts with a username can only be used while signed in. */
+  authUserId?: string | null;
 }
 
 function toNum(d: Prisma.Decimal | number | null | undefined): number {
@@ -60,7 +66,10 @@ export async function generateRemix(deps: AppDeps, args: GenerateArgs, publish: 
   const experimentKey = demoConfig.experimentKey;
 
   const account = await prisma.demoAccount.findUnique({ where: { sessionId: args.sessionId } });
-  if (!account) throw userError('SIGNUP_REQUIRED', 'Create a demo account before generating.');
+  if (!account) throw userError('SIGNUP_REQUIRED', 'Create an account before generating.');
+  if (account.userId && account.userId !== args.authUserId) throw userError('AUTH_REQUIRED', 'Sign in to use this account.');
+  const palette = (args.palette ?? []).filter((c) => HEX_RE.test(c)).slice(0, 6);
+  const styleIds = [...new Set((args.styleIds ?? []).filter((id) => styleById(id)))].slice(0, 8);
   const card = await prisma.ocCard.findUnique({ where: { id: args.ocCardId } });
   if (!card) throw userError('NOT_FOUND', 'Unknown card.');
   if (!isValidModifier('expression', args.modifiers?.expression) || !isValidModifier('lighting', args.modifiers?.lighting))
@@ -69,7 +78,7 @@ export async function generateRemix(deps: AppDeps, args: GenerateArgs, publish: 
   let prompt: string;
   let refusedByFilter: string | null = null;
   try {
-    prompt = buildPrompt(card, args.modifiers, args.promptOverride, cfg.promptMaxChars);
+    prompt = buildPrompt(card, args.modifiers, args.promptOverride, cfg.promptMaxChars, palette);
   } catch (e) {
     if (!(e instanceof PromptError)) throw e;
     if (!/refused/i.test(e.message)) throw userError('BAD_INPUT', e.message);
@@ -96,6 +105,9 @@ export async function generateRemix(deps: AppDeps, args: GenerateArgs, publish: 
       isSynthetic: false,
       model: generator.model,
       promptHash,
+      promptText: (args.promptOverride?.trim() || card.promptTags).slice(0, 600),
+      styleIds,
+      palette,
     };
     const block = async (status: string, code: string, message: string): Promise<Gate> => {
       await tx.generationJob.create({ data: { ...base, status, errorCode: code.toLowerCase() } });

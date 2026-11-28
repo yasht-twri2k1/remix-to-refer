@@ -25,10 +25,84 @@ type OcCard {
   negativePrompt: String!
   estimatedCredits: Int!
   parentCardId: ID
+  "Title of the card this one remixes, when it is a remix."
+  parentTitle: String
+  tags: [String!]!
+  remixCount: Int!
   isSynthetic: Boolean!
   createdAt: String!
   shareUrl: String!
   ogImageUrl: String!
+}
+
+type User {
+  id: ID!
+  username: String!
+  "The experiment session this account lives in. The browser adopts it after signing in."
+  sessionId: String!
+  creditBalance: Int!
+  createdAt: String!
+}
+
+type AuthPayload {
+  token: String!
+  user: User!
+}
+
+"A clickable 'LoRA' chip. It is a named prompt snippet, not real LoRA weights."
+type PromptStyle {
+  id: ID!
+  name: String!
+  snippet: String!
+}
+
+type VariantSummary {
+  variant: String!
+  label: String!
+  visitors: Int!
+  clicked: Int!
+  signedUp: Int!
+  activated: Int!
+  signupRate: Float!
+  activationRate: Float!
+}
+
+type OverviewMetrics {
+  visitors: Int!
+  accounts: Int!
+  registeredAccounts: Int!
+  activated: Int!
+  imagesGenerated: Int!
+  sharedRemixes: Int!
+  referredSignups: Int!
+  spendUsd: Float!
+  kFactor: Float!
+  verdict: String!
+  isSignificant: Boolean!
+  variants: [VariantSummary!]!
+  dataSource: DataSourceInfo!
+}
+
+type AccountSummary {
+  handle: String!
+  username: String
+  registered: Boolean!
+  isSynthetic: Boolean!
+  signedUpAt: String!
+  lastActiveAt: String
+  referredByCode: String
+  creditBalance: Int!
+  images: Int!
+  failedGenerations: Int!
+  spendUsd: Float!
+  shares: Int!
+  referredSignups: Int!
+}
+
+type AccountDetail {
+  account: AccountSummary
+  cards: [OcCard!]!
+  events: [FunnelEvent!]!
 }
 
 type Assignment {
@@ -250,14 +324,28 @@ type Query {
   generationLimits(sessionId: String!): GenerationLimits!
   growthMetrics(experimentKey: String!, dataSource: DataSourceFilter = ALL, attributionWindowDays: Int = 7): GrowthMetricsSummary!
   recentEvents(limit: Int = 20, after: String): [FunnelEvent!]!
+  "Every card, originals and shared remixes, newest first. Optional tag / text filter."
+  feed(tag: String, search: String, limit: Int = 100): [OcCard!]!
+  "Tags in use, most common first."
+  tags: [String!]!
+  promptStyles: [PromptStyle!]!
+  "The signed-in user (Authorization: Bearer <token>), or null."
+  me: User
+  overview(dataSource: DataSourceFilter = ALL): OverviewMetrics!
+  accounts(dataSource: DataSourceFilter = ALL, search: String, limit: Int = 100): [AccountSummary!]!
+  account(handle: String!): AccountDetail
 }
 
 type Mutation {
   assignVariant(experimentKey: String!, sessionId: String!, forceVariant: String): Assignment!
   trackEvent(input: TrackEventInput!): TrackEventResult!
   mockSignup(sessionId: String!, handle: String!, referralCode: String, ocCardId: ID!): DemoAccount!
-  generateRemix(ocCardId: ID!, sessionId: String!, modifiers: ModifiersInput, promptOverride: String): RemixResult!
-  shareRemix(sessionId: String!, parentCardId: ID!, jobId: ID): OcCard!
+  generateRemix(ocCardId: ID!, sessionId: String!, modifiers: ModifiersInput, promptOverride: String, palette: [String!], styleIds: [String!]): RemixResult!
+  shareRemix(sessionId: String!, parentCardId: ID!, jobId: ID, title: String): OcCard!
+  "Create a username account for this browser session (and sign in)."
+  signUp(username: String!, password: String!, sessionId: String!, referralCode: String, ocCardId: ID): AuthPayload!
+  signIn(username: String!, password: String!): AuthPayload!
+  signOut: Boolean!
 }
 
 type Subscription {

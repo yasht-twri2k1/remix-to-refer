@@ -7,6 +7,6 @@ if (!/\/r2r_(e2e|test)\b/.test(url)) {
   process.exit(1);
 }
 const prisma = new PrismaClient();
-await prisma.$executeRawUnsafe('TRUNCATE funnel_event, generation_job, demo_account, experiment_assignment, oc_card');
+await prisma.$executeRawUnsafe('TRUNCATE funnel_event, generation_job, demo_account, experiment_assignment, oc_card, app_user, auth_session');
 await prisma.$disconnect();
 console.log('e2e database emptied');

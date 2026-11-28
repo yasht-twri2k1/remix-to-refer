@@ -14,6 +14,7 @@ test('variant funnel: card → remix → signup → generate → share, events i
   // Tab A: the Growth drawer with the live stream
   const drawer = await context.newPage();
   await drawer.goto('/growth');
+  await drawer.getByRole('button', { name: 'Advanced (stats & SQL)' }).click();
   await expect(drawer.getByTestId('stream-status')).toHaveText('Live (SSE)', { timeout: 15_000 });
 
   await freshSession(page, 'Force Variant');
@@ -22,6 +23,7 @@ test('variant funnel: card → remix → signup → generate → share, events i
   await expect(page.getByTestId('variant-page')).toBeVisible();
   await page.getByTestId('cta').click();
   await page.getByTestId('handle').fill('e2e_tester');
+  await page.getByTestId('password').fill('e2e-password');
   await page.getByTestId('signup').click();
   await expect(page).toHaveURL(/\/studio\?remix=cyber-kitsune-01/);
   await expect(page.getByTestId('prompt')).toHaveValue(/fox ears/);
@@ -44,7 +46,7 @@ test('variant funnel: card → remix → signup → generate → share, events i
   // The new card's share URL serves card-specific OG tags
   const shareUrl = await page.getByTestId('share-url').inputValue();
   const html = await (await page.request.get(shareUrl)).text();
-  expect(html).toMatch(/<meta property="og:title" content="Cyber Kitsune \(remix by @e2e_tester\) · Remix this OC">/);
+  expect(html).toMatch(/<meta property="og:title" content="Cyber Kitsune remix · Remix this OC">/);
 
   expect(consoleErrors).toEqual([]);
 });
@@ -55,6 +57,7 @@ test('provider failure shows the error card with Try again, never a placeholder 
   await expect(page.getByTestId('control-page')).toBeVisible();
   await page.getByTestId('cta').click();
   await page.getByTestId('handle').fill('e2e_control');
+  await page.getByTestId('password').fill('e2e-password');
   await page.getByTestId('signup').click();
   await expect(page).toHaveURL(/\/studio\?card=mecha-pilot-03/);
   await expect(page.getByTestId('prompt')).toHaveValue(''); // control: empty studio

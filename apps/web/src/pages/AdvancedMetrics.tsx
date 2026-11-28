@@ -44,7 +44,7 @@ const usd = (v: number | null | undefined, d = 4) => (v === null || v === undefi
 const ms = (v: number | null | undefined) => (v === null || v === undefined ? '—' : `${(v / 1000).toFixed(1)} s`);
 const short = (v: string) => (v === 'control_static' ? 'Control' : v === 'variant_remix_card' ? 'Variant' : v);
 
-export function GrowthPage() {
+export function AdvancedMetrics() {
   const [ds, setDs] = useState<DS>('ALL');
   const [windowDays, setWindowDays] = useState<number>(demoConfig.attributionWindowDaysDefault);
   const [m, setM] = useState<Metrics | null>(null);
@@ -72,10 +72,10 @@ export function GrowthPage() {
   const v = m?.funnel.find((f) => f.variant === 'variant_remix_card');
 
   return (
-    <div className="space-y-6">
+    <div className="dark-zone space-y-6 rounded-2xl p-5">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold">Growth &amp; SQL</h1>
+          <h2 className="text-2xl font-extrabold">Experiment report &amp; SQL</h2>
           <p className="text-sm text-slate-400">Experiment <code>{demoConfig.experimentKey}</code> · exposed, non-forced sessions only · {m?.excludedForcedSessions ?? 0} forced sessions excluded</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">

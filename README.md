@@ -13,6 +13,16 @@ Remix-to-Refer turns a shared AI-art link into a growth loop:
 4. **Referral.** "Share your remix" creates a new card with its own referral code, which feeds the K-factor.
 5. **Measurement.** A server-assigned A/B test (`remix_card_v1`) with exposure logging, SQL funnel metrics, z-test, 95% CI, SRM check, K-factor, guardrails and a live SSE event stream.
 
+### Round 2 changes (after first test)
+
+- **Accounts:** username + password sign up / sign in (`signUp`, `signIn`, `me`, `signOut`). Passwords are scrypt-hashed; the browser keeps a bearer token. An account lives in the experiment session it was created in, and signing in elsewhere resumes that session, so credits, limits and events stay on the account. Username accounts can only generate or share while signed in.
+- **Styles ("LoRA" chips):** `packages/shared/src/styles.ts`. Each chip adds its own prompt snippet to the prompt box (click again to remove). The UI says plainly that these are prompt styles, because OpenRouter can't load real LoRA weights.
+- **Palette:** pick card colours, a preset or a custom colour; the prompt gets "color palette of …" in words. Shared remixes store the dominant colours extracted from the actual image (`apps/api/src/share/palette.ts`).
+- **Sharing:** the shared card now carries the prompt, styles and palette that were really used, a title you choose, and the parent's tags. It shows on the home feed and the sharer's profile (`/u/:handle`).
+- **Metrics:** `/growth` has an Overview tab (plain totals and a one-line verdict), an Accounts tab (per-account images, shares, sign-ups brought in, credits, spend) and the original detailed report under Advanced.
+- **UI:** light gallery theme with a sidebar, search, tag chips and a masonry feed.
+- **Starter gallery:** 30 real images in `apps/web/public/gallery`, listed in `apps/api/prisma/gallery.json` and loaded by `db:seed` as example cards. `npm run gen:gallery -w @r2r/api` regenerates missing ones (real spend, about $0.01 each).
+
 ---
 
 ## Setup
