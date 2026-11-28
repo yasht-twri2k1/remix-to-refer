@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+apps/api/.env
+.env.*
+!.env.example
+!apps/api/.env.example
+apps/api/storage/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+.pglite/

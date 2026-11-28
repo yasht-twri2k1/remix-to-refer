@@ -1,0 +1,95 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model OcCard {
+  id                 String   @id
+  title              String
+  creatorHandle      String   @map("creator_handle")
+  creatorSessionId   String?  @map("creator_session_id")
+  referralCode       String   @unique @map("referral_code")
+  imageUrl           String   @map("image_url")
+  modelName          String   @map("model_name")
+  generatedWithModel String?  @map("generated_with_model")
+  loraStack          Json     @map("lora_stack")
+  colorPalette       Json     @map("color_palette")
+  promptTags         String   @map("prompt_tags")
+  negativePrompt     String   @map("negative_prompt")
+  estimatedCredits   Int      @map("estimated_credits")
+  parentCardId       String?  @map("parent_card_id")
+  isSynthetic        Boolean  @default(false) @map("is_synthetic")
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt          DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("oc_card")
+}
+
+model ExperimentAssignment {
+  sessionId     String   @map("session_id")
+  experimentKey String   @map("experiment_key")
+  variant       String
+  isForced      Boolean  @default(false) @map("is_forced")
+  isSynthetic   Boolean  @default(false) @map("is_synthetic")
+  assignedAt    DateTime @default(now()) @map("assigned_at") @db.Timestamptz(3)
+
+  @@id([sessionId, experimentKey])
+  @@map("experiment_assignment")
+}
+
+model DemoAccount {
+  sessionId      String   @id @map("session_id")
+  handle         String
+  referredByCode String?  @map("referred_by_code")
+  creditBalance  Int      @map("credit_balance")
+  isSynthetic    Boolean  @default(false) @map("is_synthetic")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@map("demo_account")
+}
+
+model FunnelEvent {
+  id             String   @id @default(uuid()) @db.Uuid
+  idempotencyKey String   @unique @map("idempotency_key")
+  sessionId      String   @map("session_id")
+  ocCardId       String   @map("oc_card_id")
+  referralCode   String?  @map("referral_code")
+  experimentKey  String   @map("experiment_key")
+  variant        String
+  eventName      String   @map("event_name")
+  isForced       Boolean  @default(false) @map("is_forced")
+  isSynthetic    Boolean  @default(false) @map("is_synthetic")
+  creditsUsed    Int      @default(0) @map("credits_used")
+  properties     Json     @default("{}")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([experimentKey, eventName, sessionId])
+  @@index([createdAt])
+  @@map("funnel_event")
+}
+
+model GenerationJob {
+  id          String   @id @default(uuid()) @db.Uuid
+  sessionId   String   @map("session_id")
+  ocCardId    String   @map("oc_card_id")
+  variant     String
+  isForced    Boolean  @default(false) @map("is_forced")
+  isSynthetic Boolean  @default(false) @map("is_synthetic")
+  model       String
+  /// pending | succeeded | failed | timed_out | content_refused | blocked_by_cap | rate_limited
+  status      String
+  latencyMs   Int?     @map("latency_ms")
+  costUsd     Decimal? @map("cost_usd") @db.Decimal(10, 6)
+  errorCode   String?  @map("error_code")
+  promptHash  String   @map("prompt_hash")
+  imagePath   String?  @map("image_path")
+  creditsCharged Int   @default(0) @map("credits_charged")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([sessionId, createdAt])
+  @@map("generation_job")
+}

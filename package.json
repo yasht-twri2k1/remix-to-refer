@@ -1,0 +1,45 @@
+{
+  "name": "pixai-remix-growth",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "concurrently -n api,web -c magenta,cyan \"npm run dev -w @r2r/api\" \"npm run dev -w @r2r/web\"",
+    "demo": "npm run build && npm run start -w @r2r/api",
+    "build": "npm run build -w @r2r/web && npm run build -w @r2r/api",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "test": "npm run test -w @r2r/shared && npm run test -w @r2r/api",
+    "test:e2e": "playwright test",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "db:pglite": "node scripts/pglite-server.mjs",
+    "db:migrate": "npm run db:migrate -w @r2r/api",
+    "db:seed": "npm run db:seed -w @r2r/api",
+    "db:reset": "npm run db:reset -w @r2r/api",
+    "gen:smoke": "npm run gen:smoke -w @r2r/api",
+    "check:key-leak": "node scripts/check-key-leak.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@electric-sql/pglite-socket": "^0.3.1",
+    "@eslint/js": "^10.0.1",
+    "@fontsource/inter": "^5.3.0",
+    "@playwright/test": "^1.65.1",
+    "concurrently": "^10.0.7",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

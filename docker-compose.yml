@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: r2r
+      POSTGRES_PASSWORD: r2r
+      POSTGRES_DB: r2r
+    ports:
+      - "5432:5432"
+    volumes:
+      - r2r_pg:/var/lib/postgresql/data
+      - ./scripts/init-test-dbs.sql:/docker-entrypoint-initdb.d/init-test-dbs.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U r2r"]
+      interval: 2s
+      retries: 20
+volumes:
+  r2r_pg:

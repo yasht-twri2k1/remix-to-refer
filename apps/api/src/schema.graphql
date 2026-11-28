@@ -1,0 +1,265 @@
+scalar JSON
+
+enum DataSourceFilter {
+  ALL
+  LIVE
+  SYNTHETIC
+}
+
+type LoraWeight {
+  name: String!
+  weight: Float!
+}
+
+type OcCard {
+  id: ID!
+  title: String!
+  creatorHandle: String!
+  referralCode: String!
+  imageUrl: String!
+  modelName: String!
+  generatedWithModel: String
+  loraStack: [LoraWeight!]!
+  colorPalette: [String!]!
+  promptTags: String!
+  negativePrompt: String!
+  estimatedCredits: Int!
+  parentCardId: ID
+  isSynthetic: Boolean!
+  createdAt: String!
+  shareUrl: String!
+  ogImageUrl: String!
+}
+
+type Assignment {
+  sessionId: String!
+  experimentKey: String!
+  variant: String!
+  isForced: Boolean!
+  isSynthetic: Boolean!
+  assignedAt: String!
+}
+
+type DemoAccount {
+  sessionId: String!
+  handle: String!
+  referredByCode: String
+  creditBalance: Int!
+  createdAt: String!
+}
+
+type FunnelEvent {
+  id: ID!
+  sessionId: String!
+  ocCardId: String!
+  referralCode: String
+  experimentKey: String!
+  variant: String!
+  eventName: String!
+  isForced: Boolean!
+  isSynthetic: Boolean!
+  creditsUsed: Int!
+  properties: JSON!
+  createdAt: String!
+}
+
+input TrackEventInput {
+  idempotencyKey: String!
+  sessionId: String!
+  ocCardId: ID!
+  eventName: String!
+  referralCode: String
+  "Ignored. The server always copies the variant from the stored assignment."
+  variant: String
+  properties: JSON
+}
+
+type TrackEventResult {
+  event: FunnelEvent!
+  deduplicated: Boolean!
+}
+
+input ModifiersInput {
+  expression: String
+  lighting: String
+}
+
+type CreditReceipt {
+  charged: Int!
+  balanceBefore: Int!
+  balanceAfter: Int!
+}
+
+type GenerationInfo {
+  jobId: ID!
+  model: String!
+  latencyMs: Int!
+  "USD from OpenRouter usage.cost; null when the provider didn't report it."
+  costUsd: Float
+}
+
+type RemixResult {
+  imageUrl: String!
+  receipt: CreditReceipt!
+  generation: GenerationInfo!
+  activatedNow: Boolean!
+}
+
+type GenerationLimits {
+  configured: Boolean!
+  unavailableReason: String
+  model: String!
+  usedGenerations: Int!
+  maxGenerations: Int!
+  spentUsd: Float!
+  maxSessionSpendUsd: Float!
+  globalBudgetRemainingUsd: Float!
+  timeoutMs: Int!
+}
+
+type FunnelCounts {
+  variant: String!
+  exposed: Int!
+  viewed: Int!
+  remixed: Int!
+  signedUp: Int!
+  activated: Int!
+  invitesSent: Int!
+  exposureToRemixRate: Float!
+  exposureToActivationRate: Float!
+  viewToRemixRate: Float!
+  remixToSignupRate: Float!
+  signupToActivationRate: Float!
+}
+
+type ActivationStats {
+  controlRate: Float!
+  variantRate: Float!
+  absoluteDiff: Float!
+  relativeLift: Float
+  ci95Low: Float!
+  ci95High: Float!
+  zScore: Float!
+  pValue: Float!
+  isSignificant: Boolean!
+  minSampleWarning: Boolean!
+  requiredSessionsPerArm: Int
+  targetAbsoluteLift: Float!
+}
+
+type Srm {
+  expectedRatio: Float!
+  observedRatio: Float!
+  chiSquare: Float!
+  pValue: Float!
+  isMismatch: Boolean!
+}
+
+type KFactorBlock {
+  variant: String!
+  activatedSessions: Int!
+  invitesSent: Int!
+  referredSignups: Int!
+  invitesPerUser: Float!
+  inviteConversionRate: Float!
+  kFactor: Float!
+}
+
+type Guardrails {
+  variant: String!
+  avgCreditsPerActivated: Float
+  costPerActivatedSessionUsd: Float
+  generationErrorRate: Float
+  latencyP50Ms: Float
+  latencyP95Ms: Float
+  rateLimitedSessionShare: Float!
+  spamSessions: Int!
+  generationFailedSessionRate: Float
+  medianSecondsToActivation: Float
+}
+
+type GuardrailFlag {
+  metric: String!
+  controlValue: Float
+  variantValue: Float
+  thresholdPct: Float!
+  isWorse: Boolean!
+}
+
+type GenerationCost {
+  variant: String!
+  attempts: Int!
+  succeeded: Int!
+  totalCostUsd: Float!
+  avgCostPerGeneration: Float
+  p95CostPerGeneration: Float
+  costPerActivatedSession: Float
+  errorRate: Float
+  latencyP50Ms: Float
+  latencyP95Ms: Float
+  successesWithUnknownCost: Int!
+}
+
+type DailyLift {
+  day: String!
+  controlExposed: Int!
+  controlActivated: Int!
+  variantExposed: Int!
+  variantActivated: Int!
+}
+
+type DataSourceInfo {
+  label: String!
+  syntheticSessions: Int!
+  liveSessions: Int!
+}
+
+type NamedSql {
+  name: String!
+  sql: String!
+}
+
+type GrowthMetricsSummary {
+  experimentKey: String!
+  attributionWindowDays: Int!
+  funnel: [FunnelCounts!]!
+  activation: ActivationStats!
+  srm: Srm!
+  kFactor: [KFactorBlock!]!
+  kFactorOverall: KFactorBlock!
+  guardrails: [Guardrails!]!
+  guardrailFlags: [GuardrailFlag!]!
+  generationCost: [GenerationCost!]!
+  globalSpendUsd: Float!
+  globalBudgetUsd: Float!
+  globalBudgetRemainingUsd: Float!
+  liftByDay: [DailyLift!]!
+  dataSource: DataSourceInfo!
+  excludedForcedSessions: Int!
+  "The exact funnel SQL that was executed."
+  sql: String!
+  "Every query that produced this summary, verbatim."
+  queries: [NamedSql!]!
+}
+
+type Query {
+  ocCard(id: ID!): OcCard
+  allOcCards: [OcCard!]!
+  assignment(experimentKey: String!, sessionId: String!): Assignment
+  demoAccount(sessionId: String!): DemoAccount
+  generationLimits(sessionId: String!): GenerationLimits!
+  growthMetrics(experimentKey: String!, dataSource: DataSourceFilter = ALL, attributionWindowDays: Int = 7): GrowthMetricsSummary!
+  recentEvents(limit: Int = 20, after: String): [FunnelEvent!]!
+}
+
+type Mutation {
+  assignVariant(experimentKey: String!, sessionId: String!, forceVariant: String): Assignment!
+  trackEvent(input: TrackEventInput!): TrackEventResult!
+  mockSignup(sessionId: String!, handle: String!, referralCode: String, ocCardId: ID!): DemoAccount!
+  generateRemix(ocCardId: ID!, sessionId: String!, modifiers: ModifiersInput, promptOverride: String): RemixResult!
+  shareRemix(sessionId: String!, parentCardId: ID!, jobId: ID): OcCard!
+}
+
+type Subscription {
+  eventAdded: FunnelEvent!
+}
