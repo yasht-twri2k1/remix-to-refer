@@ -22,7 +22,7 @@ export function shareMetaTags(card: OcCard, publicBaseUrl: string): string {
     m('property', 'og:description', desc),
     m('property', 'og:url', url),
     m('property', 'og:type', 'website'),
-    m('property', 'og:site_name', 'Remix-to-Refer (unofficial demo)'),
+    m('property', 'og:site_name', 'Remix-to-Refer'),
     m('property', 'og:image', img),
     m('property', 'og:image:width', '1200'),
     m('property', 'og:image:height', '630'),

@@ -1,9 +1,11 @@
-﻿# Remix-to-Refer (unofficial growth prototype)
+﻿# Remix-to-Refer
 
-> **Unofficial concept prototype by a job applicant. Not affiliated with or endorsed by PixAI / Metanomaly.**
-> Local-only. Every page is `noindex, nofollow`. Model names, LoRA names, credit costs and the signup bonus are
-> **fictional placeholders** (`packages/shared/src/demoConfig.ts`, `verified: false`). All seeded sessions are
-> **synthetic** and labelled as such. If you host it, keep it invite-only (see Deploy).
+> Remix any OC: share a Recipe Card, let friends remix it in one click, and turn every share into a referral.
+>
+> **Invite-only beta.** Request an invite code: [yashtiwari775@gmail.com](mailto:yashtiwari775@gmail.com?subject=Invite%20code%20request)
+>
+> Model names, LoRA names, credit costs and the signup bonus are placeholder values (`packages/shared/src/demoConfig.ts`,
+> `verified: false`). Seeded dashboard sessions are **synthetic** and labelled as such.
 
 Remix-to-Refer turns a shared AI-art link into a growth loop:
 
@@ -71,7 +73,7 @@ Plus a fixed 5-per-minute rate limit, one in-flight generation per session, a 60
 3. **Render:** New â†’ Blueprint â†’ pick this repo. Render reads `render.yaml` and asks for the secret values:
    - `DATABASE_URL`: the Neon string from step 1
    - `OPENROUTER_API_KEY`: the key from step 2
-   - `INVITE_CODE`: any phrase you hand to interviewers. Sign-up is refused without it.
+   - `INVITE_CODE`: the code you send to approved beta users. Sign-up is refused without it.
    - `PUBLIC_BASE_URL`: your service URL, e.g. `https://remix-to-refer.onrender.com` (set it after the first deploy shows the URL, then redeploy)
 4. Each start runs `db:migrate` and `db:seed` first. Seeding only replaces synthetic rows, so real accounts survive.
 
@@ -81,7 +83,7 @@ Plus a fixed 5-per-minute rate limit, one in-flight generation per session, a 60
 
 **If the key leaks:** delete it in OpenRouter (takes effect immediately), create a new one, and update `OPENROUTER_API_KEY` in Render.
 
-## 60-second interview demo
+## Product tour
 
 1. `npm run demo`, open http://localhost:4000, keep **Auto (50/50)**. Open a card. The top bar shows the variant the **server** picked.
 2. Open **Growth & SQL** in a second tab. The live stream shows `experiment_exposure` then `card_viewed` for your session (SSE, about 70 ms in local testing).
@@ -146,7 +148,7 @@ e2e/             Playwright + test-only OpenRouter stand-in
 | Decision | Why it's good here | Downside / what real teams do |
 |---|---|---|
 | Real OpenRouter calls, no fake mode | Real latency, failures and **cost per activated user** are growth topics in their own right | Costs money on every click; needs a key to demo generation; caps add friction. A demo with no key can't show the studio's happy path. |
-| `flux-3-image-klein` via OpenRouter | ~$0.008/image, seedable, one API for many models, cost returned inline | Not an anime checkpoint. PixAI-style models and **LoRAs are not available on OpenRouter**, so the LoRA pills are recipe metadata approximated as prompt text. Outputs will look more generic than PixAI's. You also take a dependency on a reseller's uptime and catalogue churn (a model listed in September was gone by November). |
+| `flux-3-image-klein` via OpenRouter | ~$0.008/image, seedable, one API for many models, cost returned inline | Not an anime checkpoint. Dedicated anime models and **LoRAs are not available on OpenRouter**, so the LoRA pills are recipe metadata approximated as prompt text. Outputs will look more generic than a dedicated anime checkpoint's. You also take a dependency on a reseller's uptime and catalogue churn (a model listed in September was gone by November). |
 | Credits charged only after success | Users never pay for failures; simple to reason about | If the provider bills and our settle step crashes, we ate the cost. Production would use a reservation/hold with a reconciler job. |
 | Custom event logger in Postgres | Shows event schemas, idempotency and SQL without a vendor account | Real teams use Amplitude / Mixpanel / PostHog, or Segment â†’ warehouse. Synchronous writes into the OLTP DB don't scale and couple analytics to app uptime. |
 | In-house hash assignment | Deterministic, testable, easy to explain | Production uses Statsig / GrowthBook / LaunchDarkly / Optimizely for targeting, holdouts, mutual exclusion and automatic SRM alerts. |
@@ -168,7 +170,7 @@ e2e/             Playwright + test-only OpenRouter stand-in
 
 ---
 
-## Interview prep: questions this demo invites
+## Design FAQ
 
 **"Why is assignment on the server?"** So the client can't choose or spoof its variant, and every event copies the variant from the stored assignment. The test `stores the server-owned variant, ignoring a spoofed one` proves it.
 

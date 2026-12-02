@@ -2,7 +2,7 @@
  * Prompt styles shown as "LoRA" chips.
  * OpenRouter's hosted image models can't load real LoRA weights, so each chip is honest about what
  * it is: a named snippet of prompt text that gets added to the prompt box when you click it.
- * Names are fictional placeholders, not real PixAI LoRAs.
+ * Names are fictional placeholder values.
  */
 export interface PromptStyle {
   id: string;

@@ -159,7 +159,7 @@ function AccountsTab({ ds }: { ds: DS }) {
                 <td className="px-4 py-2">
                   <Link to={`/u/${encodeURIComponent(a.handle)}`} className="flex items-center gap-2 font-medium hover:text-violet">
                     <Avatar name={a.handle} size={24} /> {a.handle}
-                    {a.registered ? <Pill tone="violet">account</Pill> : a.isSynthetic ? <SyntheticTag /> : <Pill tone="grey">demo</Pill>}
+                    {a.registered ? <Pill tone="violet">account</Pill> : a.isSynthetic ? <SyntheticTag /> : <Pill tone="grey">guest</Pill>}
                   </Link>
                 </td>
                 <td className="text-muted">{new Date(a.signedUpAt).toLocaleDateString()}</td>

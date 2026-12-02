@@ -79,7 +79,7 @@ export class OgRenderer {
         ]),
         h('div', { display: 'flex', alignItems: 'center', justifyContent: 'space-between' }, [
           h('div', { display: 'flex', background: '#7C3AED', color: 'white', fontSize: 30, fontWeight: 800, padding: '16px 28px', borderRadius: 18 }, 'Remix this OC'),
-          h('div', { display: 'flex', fontSize: 18, color: '#6B7280' }, 'Unofficial demo'),
+          h('div', { display: 'flex', fontSize: 18, color: '#6B7280' }, 'Invite-only beta'),
         ]),
       ]),
     ]);
