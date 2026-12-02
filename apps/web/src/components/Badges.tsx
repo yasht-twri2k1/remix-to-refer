@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 export function PlaceholderBadge({ label = 'Placeholder values' }: { label?: string }) {
   return (
-    <span title="Fictional values for this prototype, not real PixAI data (demoConfig.verified = false)" className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-700">
+    <span title="Beta values, subject to change" className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-700">
       <Info size={11} /> {label}
     </span>
   );
@@ -50,13 +50,13 @@ export function ErrorCard({ title, message, action }: { title: string; message: 
 
 export function CreditBadge({ balance }: { balance: number | null }) {
   return (
-    <span data-testid="credit-balance" className="inline-flex items-center gap-1 rounded-full border border-violet-200 bg-violet-soft px-2.5 py-1 text-xs font-semibold text-violet-700" title="Placeholder credits, not real PixAI credits">
+    <span data-testid="credit-balance" className="inline-flex items-center gap-1 rounded-full border border-violet-200 bg-violet-soft px-2.5 py-1 text-xs font-semibold text-violet-700" title="Beta credits">
       {balance === null ? '—' : balance.toLocaleString()} credits
     </span>
   );
 }
 
-/** Initials in a coloured circle (no uploaded avatars in this demo). */
+/** Initials in a coloured circle (no uploaded avatars yet). */
 export function Avatar({ name, size = 28 }: { name: string; size?: number }) {
   let h = 0;
   for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) % 360;

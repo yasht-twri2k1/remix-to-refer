@@ -168,7 +168,7 @@ export class OpenRouterImageGenerator implements ImageGenerator {
           headers: {
             Authorization: `Bearer ${this.cfg.openRouterApiKey ?? ''}`,
             'Content-Type': 'application/json',
-            'X-Title': 'Remix-to-Refer (local prototype)',
+            'X-Title': 'Remix-to-Refer',
           },
           body: JSON.stringify({
             model: this.model,

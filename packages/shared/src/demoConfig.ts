@@ -1,5 +1,5 @@
 /**
- * PLACEHOLDER VALUES. None of these are real PixAI / Metanomaly values.
+ * PLACEHOLDER VALUES. These are fictional placeholder values.
  * Model names, LoRA names, credit costs and the referral bonus are fictional
  * and exist only so the prototype has something to render.
  * Replace them only if a human supplies a source, and then flip `verified`.

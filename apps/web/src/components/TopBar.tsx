@@ -125,7 +125,7 @@ function ExperimentPanel() {
 export function Footer() {
   return (
     <footer className="mt-16 border-t border-line py-6 text-center text-xs text-muted">
-      Unofficial demo: a concept prototype by a job applicant. Not affiliated with or endorsed by PixAI / Metanomaly.
+      © 2026 Remix-to-Refer · Invite-only beta · Request an invite code: <a className="underline hover:text-violet" href="mailto:yashtiwari775@gmail.com?subject=Invite%20code%20request">yashtiwari775@gmail.com</a>
     </footer>
   );
 }

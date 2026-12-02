@@ -25,8 +25,8 @@ const ERROR_TITLES: Record<string, string> = {
   GENERATION_TIMEOUT: 'Generation timed out',
   PROVIDER_ERROR: 'The image service had a problem',
   CONTENT_REFUSED: 'Prompt refused',
-  SESSION_CAP_REACHED: 'Demo limit reached',
-  GLOBAL_BUDGET_REACHED: 'Demo budget reached',
+  SESSION_CAP_REACHED: 'Beta limit reached',
+  GLOBAL_BUDGET_REACHED: 'Beta budget reached',
   GENERATION_UNAVAILABLE: 'Image generation unavailable',
   RATE_LIMITED: 'Too many requests',
   INSUFFICIENT_CREDITS: 'Not enough credits',
@@ -118,9 +118,9 @@ export function StudioPage() {
 
   const blockedReason = !limits ? null
     : !limits.configured ? limits.unavailableReason
-    : limits.usedGenerations >= limits.maxGenerations ? `Demo limit reached: ${limits.maxGenerations} images per account.`
-    : limits.spentUsd >= limits.maxSessionSpendUsd ? `Demo spend limit reached for this account ($${limits.maxSessionSpendUsd.toFixed(2)}).`
-    : limits.globalBudgetRemainingUsd <= 0 ? 'Demo budget reached for this server.'
+    : limits.usedGenerations >= limits.maxGenerations ? `Beta limit reached: ${limits.maxGenerations} images per account.`
+    : limits.spentUsd >= limits.maxSessionSpendUsd ? `Beta spend limit reached for this account ($${limits.maxSessionSpendUsd.toFixed(2)}).`
+    : limits.globalBudgetRemainingUsd <= 0 ? 'Beta budget reached for this server.'
     : card && balance !== null && balance < card.estimatedCredits ? 'Not enough credits for this recipe.'
     : null;
 
@@ -177,7 +177,7 @@ export function StudioPage() {
     return (
       <div className="mx-auto max-w-md rounded-3xl border border-line bg-white p-7 text-center shadow-sm">
         <h1 className="text-xl font-bold">Sign in to generate</h1>
-        <p className="mt-1 text-sm text-muted">New accounts get {(50000).toLocaleString()} demo credits.</p>
+        <p className="mt-1 text-sm text-muted">New accounts get {(50000).toLocaleString()} beta credits.</p>
         <div className="mt-5 flex justify-center gap-2">
           <Link to={`/signup${carry}`} className="rounded-full bg-violet px-5 py-2 font-semibold text-white">Create account</Link>
           <Link to={`/signin${carry}`} className="rounded-full border border-violet px-5 py-2 font-semibold text-violet">Sign in</Link>

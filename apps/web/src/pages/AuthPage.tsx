@@ -57,7 +57,7 @@ export function AuthPage({ mode }: { mode: 'signup' | 'signin' }) {
       <Logo />
       <h1 className="mt-5 text-2xl font-bold">{isSignup ? 'Create your account' : 'Welcome back'}</h1>
       <p className="mt-1 text-sm text-muted">
-        {isSignup ? 'Pick a username and password. Demo only: no email, stored on this machine.' : 'Sign in with your username and password.'}
+        {isSignup ? 'Pick a username and password. No email needed.' : 'Sign in with your username and password.'}
       </p>
       {ref && isSignup && <p className="mt-3 rounded-lg bg-violet-soft px-3 py-2 text-xs text-violet">Invited with referral code <b>{ref}</b></p>}
       <label className="mt-5 block text-sm font-medium" htmlFor="username">Username</label>
@@ -71,7 +71,7 @@ export function AuthPage({ mode }: { mode: 'signup' | 'signin' }) {
         <>
           <label className="mt-4 block text-sm font-medium" htmlFor="invite">Invite code</label>
           <input id="invite" data-testid="invite" value={invite} onChange={(e) => setInvite(e.target.value)} required className={input} />
-          <p className="mt-1 text-xs text-muted">This demo is invite-only. Ask the person who shared it for a code.</p>
+          <p className="mt-1 text-xs text-muted">We're in invite-only beta. Request an invite code at <a className="underline hover:text-violet" href="mailto:yashtiwari775@gmail.com?subject=Invite%20code%20request">yashtiwari775@gmail.com</a></p>
         </>
       )}
       {err && <div className="mt-4"><ErrorCard title={isSignup ? 'Sign up failed' : 'Sign in failed'} message={err} /></div>}

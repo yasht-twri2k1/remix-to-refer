@@ -129,10 +129,10 @@ export async function generateRemix(deps: AppDeps, args: GenerateArgs, publish: 
     const used = await tx.generationJob.count({ where: { sessionId: args.sessionId, status: 'succeeded' } });
     const spent = toNum((await tx.generationJob.aggregate({ where: { sessionId: args.sessionId }, _sum: { costUsd: true } }))._sum.costUsd);
     if (used >= cfg.maxGenerationsPerSession || spent >= cfg.maxSessionSpendUsd)
-      return block('blocked_by_cap', 'SESSION_CAP_REACHED', `Demo limit reached for this session (${cfg.maxGenerationsPerSession} images or $${cfg.maxSessionSpendUsd.toFixed(2)}).`);
+      return block('blocked_by_cap', 'SESSION_CAP_REACHED', `Beta limit reached for this session (${cfg.maxGenerationsPerSession} images or $${cfg.maxSessionSpendUsd.toFixed(2)}).`);
 
     const globalSpent = toNum((await tx.generationJob.aggregate({ where: { isSynthetic: false }, _sum: { costUsd: true } }))._sum.costUsd);
-    if (globalSpent >= cfg.globalBudgetUsd) return block('blocked_by_cap', 'GLOBAL_BUDGET_REACHED', 'Demo budget reached for this server.');
+    if (globalSpent >= cfg.globalBudgetUsd) return block('blocked_by_cap', 'GLOBAL_BUDGET_REACHED', 'Beta budget reached for this server.');
 
     const acct = await tx.demoAccount.findUniqueOrThrow({ where: { sessionId: args.sessionId } });
     if (acct.creditBalance < card.estimatedCredits)
